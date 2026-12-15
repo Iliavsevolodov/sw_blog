@@ -91,6 +91,34 @@
     .post-guidance__prompt-heading h3 { margin: 0; }
     .post-guidance .post-guidance__hint { font-size: 12px; margin: 8px 0 14px; }
     .post-guidance .post-guidance__prompt-text { background: var(--paper); padding: 16px; border-radius: 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+    /* Expandable reading cards, shared by every publication. */
+    .post-accordion-stack { max-width: 780px; display: grid; gap: 12px; margin-top: clamp(24px, 4vw, 40px); }
+    .post-accordion-stack .post-guidance { display: grid; gap: 12px; margin: 0; padding: 0; border: 0; }
+    .post-accordion-stack .post-guidance[hidden] { display: none; }
+    .post-accordion { min-width: 0; background: var(--surface); border-radius: 20px; overflow: hidden; }
+    .post-accordion__summary { list-style: none; cursor: pointer; display: block; padding: clamp(16px, 3vw, 24px); -webkit-tap-highlight-color: transparent; }
+    .post-accordion__summary::-webkit-details-marker { display: none; }
+    .post-accordion__summary::marker { content: ""; }
+    .post-accordion__summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; border-radius: 20px; }
+    .post-accordion__heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .post-accordion__title { min-width: 0; font-size: clamp(17px, 2.3vw, 22px); font-weight: 700; line-height: 1.3; letter-spacing: -.025em; color: var(--ink); }
+    .post-accordion__arrow { flex: 0 0 20px; width: 20px; height: 20px; color: var(--accent); }
+    .post-accordion__preview { margin-top: 9px; color: var(--body-text); font-size: 13px; line-height: 1.65; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+    .post-accordion[open] .post-accordion__preview { display: none; }
+    .post-accordion[open] .post-accordion__arrow { transform: rotate(180deg); }
+    .post-accordion__content { padding: 0 clamp(16px, 3vw, 24px) clamp(18px, 3vw, 26px); }
+    .post-accordion__actions { display: flex; justify-content: flex-end; align-items: center; margin: -4px 0 8px; }
+    .post-accordion .post-page__body { margin-top: 0; }
+    .post-accordion .post-page__empty { margin-top: 0; }
+    .post-accordion .post-page__body p { margin: 0 0 1em; }
+    .post-accordion .post-page__body p:last-child { margin-bottom: 0; }
+    .post-accordion .post-guidance__prompt-text { background: var(--paper); padding: 16px; border-radius: 12px; }
+    @media (prefers-reduced-motion: no-preference) {
+      .post-accordion, .post-accordion__preview { transition: background-color 350ms ease, color 350ms ease; }
+      .post-accordion__arrow { transition: transform 280ms var(--motion-ease, ease); }
+      .post-accordion[open] .post-accordion__content { animation: editorial-enter 360ms var(--motion-ease, ease) backwards; }
+    }
   </style>
 </head>
 <body>
@@ -112,28 +140,50 @@
   <main class="platform library post-page">
     <a class="post-page__category page-breadcrumb" id="post-category" href="./content-plan.html"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m7 7-7-7 7-7"/></svg><span id="post-category-label">Библиотека контента</span></a>
     <h1 class="library__title post-page__title" id="post-title">Публикация</h1>
-    <div class="post-page__actions">
-      <p class="post-page__example-label">Пример поста</p>
-      <button type="button" class="post-page__copy" id="post-copy" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span id="post-copy-label" aria-live="polite">Копировать</span></button>
-    </div>
-    <article class="post-page__body" id="post-body"></article>
-    <p class="post-page__empty" id="post-empty" hidden>Пример публикации пока не добавлен.</p>
-
-    <section class="post-guidance" id="post-guidance" aria-labelledby="post-guidance-title" hidden>
-      <h2 id="post-guidance-title">Как использовать этот пост</h2>
-      <h3>Для чего нужен этот пост</h3>
-      <p id="post-purpose"></p>
-      <h3>Что важно раскрыть</h3>
-      <ul id="post-points"></ul>
-      <div class="post-guidance__prompt">
-        <div class="post-guidance__prompt-heading">
-          <h3>Промпт для ChatGPT</h3>
-          <button type="button" class="post-page__copy" id="prompt-copy"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span id="prompt-copy-label" aria-live="polite">Копировать</span></button>
+    <div class="post-accordion-stack">
+      <details class="post-accordion" id="example-accordion">
+        <summary class="post-accordion__summary">
+          <span class="post-accordion__heading"><span class="post-accordion__title">Пример поста</span><svg class="post-accordion__arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+          <span class="post-accordion__preview" id="post-preview"></span>
+        </summary>
+        <div class="post-accordion__content">
+          <div class="post-accordion__actions"><button type="button" class="post-page__copy" id="post-copy" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span id="post-copy-label" aria-live="polite">Копировать</span></button></div>
+          <article class="post-page__body" id="post-body"></article>
+          <p class="post-page__empty" id="post-empty" hidden>Пример публикации пока не добавлен.</p>
         </div>
-        <p class="post-guidance__hint">Вставь этот запрос в чат, в котором уже рассказал о себе.</p>
-        <p class="post-guidance__prompt-text" id="post-prompt"></p>
-      </div>
-    </section>
+      </details>
+      <section class="post-guidance" id="post-guidance" aria-label="Инструкция по созданию поста" hidden>
+      <details class="post-accordion" id="purpose-accordion">
+        <summary class="post-accordion__summary">
+          <span class="post-accordion__heading"><span class="post-accordion__title">Как использовать этот пост</span><svg class="post-accordion__arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+          <span class="post-accordion__preview" id="purpose-preview"></span>
+        </summary>
+        <div class="post-accordion__content">
+          <p id="post-purpose"></p>
+        </div>
+      </details>
+      <details class="post-accordion" id="points-accordion">
+        <summary class="post-accordion__summary">
+          <span class="post-accordion__heading"><span class="post-accordion__title">Что важно раскрыть</span><svg class="post-accordion__arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+          <span class="post-accordion__preview" id="points-preview"></span>
+        </summary>
+        <div class="post-accordion__content">
+          <ul id="post-points"></ul>
+        </div>
+      </details>
+      <details class="post-accordion" id="prompt-accordion">
+        <summary class="post-accordion__summary">
+          <span class="post-accordion__heading"><span class="post-accordion__title">Промпт для ChatGPT</span><svg class="post-accordion__arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+          <span class="post-accordion__preview" id="prompt-preview"></span>
+        </summary>
+        <div class="post-accordion__content">
+          <div class="post-accordion__actions"><button type="button" class="post-page__copy" id="prompt-copy"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span id="prompt-copy-label" aria-live="polite">Копировать</span></button></div>
+          <p class="post-guidance__hint">Вставь этот запрос в чат, в котором уже рассказал о себе.</p>
+          <p class="post-guidance__prompt-text" id="post-prompt"></p>
+        </div>
+      </details>
+      </section>
+    </div>
   </main>
   <script src="./assets/posts.js?v=3"></script>
   <script>
@@ -158,6 +208,8 @@
         });
       }
       empty.hidden = Boolean(post.body);
+      const preview = (value) => String(value || '').replace(/\s+/g, ' ').trim();
+      document.getElementById('post-preview').textContent = preview(post.body) || 'Пример публикации пока не добавлен.';
 
       if (post.guidance) {
         const g = post.guidance;
@@ -169,6 +221,9 @@
           document.getElementById('post-points').append(li);
         });
         document.getElementById('post-prompt').textContent = g.prompt;
+        document.getElementById('purpose-preview').textContent = preview(g.purpose);
+        document.getElementById('points-preview').textContent = g.points.map(preview).join(' • ');
+        document.getElementById('prompt-preview').textContent = preview(g.prompt);
         const button = document.getElementById('prompt-copy');
         const label = document.getElementById('prompt-copy-label');
         let timer;
