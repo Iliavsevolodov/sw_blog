@@ -624,6 +624,22 @@
       line-height: 1.4;
     }
     .bio-copy__status:empty { display: block; }
+
+    /* Publication formats */
+    .format-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+    .format-card { display: flex; align-items: flex-start; gap: clamp(12px, 2.2vw, 22px); min-width: 0; padding: clamp(16px, 2.8vw, 26px); background: var(--surface); border-radius: 20px; }
+    .format-card__icon { display: grid; place-items: center; flex: 0 0 40px; width: 40px; height: 40px; color: var(--accent); font-size: 23px; }
+    .format-card__text { margin: 0; color: var(--body-text); font-size: clamp(15px, 1.65vw, 18px); font-weight: 500; line-height: 1.7; letter-spacing: -.025em; }
+    .format-card__text strong, .format-conclusion strong { color: var(--ink); font-weight: 700; }
+    .format-conclusion { margin-top: clamp(22px, 4vw, 40px); margin-bottom: 0; }
+    @media (max-width: 600px) {
+      .format-card { border-radius: 18px; }
+      .format-card__icon { flex-basis: 30px; width: 30px; height: 32px; font-size: 20px; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .format-card { transition: background-color 350ms ease, box-shadow 350ms ease; }
+      .format-card__icon, .format-card__text, .format-card__text strong, .format-conclusion strong { transition: color 350ms ease; }
+    }
   </style>
 </head>
 <body>
@@ -935,6 +951,36 @@ Siberian Wellness ↓</div>
         </article>
       </div>
     </section>
+
+    <section class="lesson" id="publication-formats" aria-labelledby="formats-title">
+      <div class="lesson__heading">
+        <span class="lesson__number" aria-hidden="true">05</span>
+        <h2 class="lesson__title" id="formats-title">Форматы публикаций</h2>
+      </div>
+      <ul class="format-list">
+        <li class="format-card" data-motion="reveal">
+          <span class="format-card__icon" aria-hidden="true"><i class="fa-solid fa-file-lines"></i></span>
+          <p class="format-card__text"><strong>Текстовые посты</strong> — фотографии, личные истории, экспертная информация, разборы и кейсы.</p>
+        </li>
+        <li class="format-card" data-motion="reveal">
+          <span class="format-card__icon" aria-hidden="true"><i class="fa-solid fa-video"></i></span>
+          <p class="format-card__text"><strong>Видео</strong> — Reels, видеообращения, разговорные ролики, обзоры, интервью.</p>
+        </li>
+        <li class="format-card" data-motion="reveal">
+          <span class="format-card__icon" aria-hidden="true"><i class="fa-solid fa-microphone"></i></span>
+          <p class="format-card__text"><strong>Аудиосообщения</strong> — особенно хорошо работают в Telegram-каналах, позволяют передавать эмоции и выстраивать более близкий контакт с аудиторией.</p>
+        </li>
+        <li class="format-card" data-motion="reveal">
+          <span class="format-card__icon" aria-hidden="true"><i class="fa-solid fa-mobile-screen"></i></span>
+          <p class="format-card__text"><strong>Сторис</strong> — твоя жизнь, семья, бизнес, продукция, покупки, результаты, рабочие процессы и общение с командой.</p>
+        </li>
+        <li class="format-card" data-motion="reveal">
+          <span class="format-card__icon" aria-hidden="true"><i class="fa-solid fa-tower-broadcast"></i></span>
+          <p class="format-card__text"><strong>Прямые эфиры</strong> — знакомства, презентации возможностей, ответы на вопросы, интервью с партнёрами.</p>
+        </li>
+      </ul>
+      <p class="lesson__intro format-conclusion" data-motion="reveal"><strong>Одну и ту же тему можно раскрывать в нескольких форматах.</strong> Например, сначала написать пост, а затем записать видео на эту же тему. Кто-то лучше воспринимает информацию визуально, кто-то любит читать, а кому-то важно услышать тебя и почувствовать твою энергетику.</p>
+    </section>
   </main>
 
   <script>
@@ -1031,7 +1077,7 @@ Siberian Wellness ↓</div>
       }
       // Reveal each content block as it enters the viewport.
       // New lesson sections inherit the same scroll motion automatically.
-      const selectors = '.lesson > :not(.social-grid):not(.bio-examples):not(script):not(style), .social-card, [data-motion]';
+      const selectors = '.lesson > :not(.social-grid):not(.bio-examples):not(.format-list):not(script):not(style), .social-card, [data-motion]';
       const candidates = [...document.querySelectorAll(selectors)];
       const elements = candidates.filter(el => !candidates.some(parent => parent !== el && parent.contains(el)));
       const reveal = (el, delay = 0) => {
