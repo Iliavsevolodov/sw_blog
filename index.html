@@ -566,6 +566,43 @@
       .bio-card[open] .bio-card__body { animation: editorial-enter 420ms var(--motion-ease) backwards; }
       .bio-copy:active { transform: scale(.96); }
     }
+
+    /* Horizontal swipeable profile examples */
+    .bio-carousel-controls { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+    .bio-carousel-hint { color: var(--body-text); font-size: 11px; font-weight: 400; }
+    .bio-carousel-arrows { display: flex; gap: 8px; }
+    .bio-carousel-arrow { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: var(--surface); color: var(--accent); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .bio-carousel-arrow svg { width: 20px; height: 20px; }
+    .bio-carousel-arrow:disabled { opacity: .35; cursor: default; }
+    .bio-carousel-arrow:focus-visible, .bio-examples:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+    .bio-examples {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: 5px;
+      padding: 5px 5px 18px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--divider) transparent;
+      overscroll-behavior-x: contain;
+      -webkit-overflow-scrolling: touch;
+    }
+    .bio-examples .bio-card { flex: 0 0 clamp(295px, 42%, 400px); scroll-snap-align: start; }
+    @media (max-width: 720px) {
+      .bio-examples { gap: 10px; }
+      .bio-examples .bio-card { flex-basis: 87%; }
+      .bio-card__body { padding-inline: 14px; }
+      .bio-card__summary { padding-inline: 14px; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .bio-carousel-arrow { transition: transform 280ms var(--motion-ease), opacity 280ms ease, background-color 350ms ease, color 350ms ease; }
+      .bio-carousel-arrow:not(:disabled):active { transform: scale(.9); }
+    }
   </style>
 </head>
 <body>
@@ -644,8 +681,15 @@
         <h2 class="lesson__title" id="description-title">Описание профиля</h2>
       </div>
       <p class="lesson__intro" data-motion="reveal">Человек должен сразу понимать, чем ты занимаешься и что он получит, присоединившись к тебе.</p>
-      <div class="bio-examples">
-        <details class="bio-card" data-motion="reveal">
+      <div class="bio-carousel-controls" data-motion="reveal">
+        <span class="bio-carousel-hint">Листай в сторону</span>
+        <div class="bio-carousel-arrows">
+          <button type="button" class="bio-carousel-arrow" data-bio-direction="-1" aria-controls="bio-carousel" aria-label="Предыдущий пример" disabled><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></button>
+          <button type="button" class="bio-carousel-arrow" data-bio-direction="1" aria-controls="bio-carousel" aria-label="Следующий пример"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>
+        </div>
+      </div>
+      <div class="bio-examples" id="bio-carousel" role="region" aria-label="Примеры описаний профиля" tabindex="0">
+        <details class="bio-card" data-motion="reveal" open>
           <summary class="bio-card__summary">
             <span class="bio-card__icon" aria-hidden="true"><i class="fa-solid fa-seedling"></i></span>
             <span class="bio-card__title">Начинающий партнёр</span>
@@ -662,7 +706,7 @@
             <span class="bio-copy__status" role="status" aria-live="polite"></span>
           </div>
         </details>
-        <details class="bio-card" data-motion="reveal">
+        <details class="bio-card" data-motion="reveal" open>
           <summary class="bio-card__summary">
             <span class="bio-card__icon" aria-hidden="true"><i class="fa-solid fa-heart"></i></span>
             <span class="bio-card__title">Мама в декрете</span>
@@ -679,7 +723,7 @@
             <span class="bio-copy__status" role="status" aria-live="polite"></span>
           </div>
         </details>
-        <details class="bio-card" data-motion="reveal">
+        <details class="bio-card" data-motion="reveal" open>
           <summary class="bio-card__summary">
             <span class="bio-card__icon" aria-hidden="true"><i class="fa-solid fa-briefcase"></i></span>
             <span class="bio-card__title">Наёмный сотрудник</span>
@@ -696,7 +740,7 @@
             <span class="bio-copy__status" role="status" aria-live="polite"></span>
           </div>
         </details>
-        <details class="bio-card" data-motion="reveal">
+        <details class="bio-card" data-motion="reveal" open>
           <summary class="bio-card__summary">
             <span class="bio-card__icon" aria-hidden="true"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
             <span class="bio-card__title">Бьюти-мастер</span>
@@ -712,7 +756,7 @@
             <span class="bio-copy__status" role="status" aria-live="polite"></span>
           </div>
         </details>
-        <details class="bio-card" data-motion="reveal">
+        <details class="bio-card" data-motion="reveal" open>
           <summary class="bio-card__summary">
             <span class="bio-card__icon" aria-hidden="true"><i class="fa-solid fa-chart-line"></i></span>
             <span class="bio-card__title">Традиционный предприниматель</span>
@@ -729,7 +773,7 @@
             <span class="bio-copy__status" role="status" aria-live="polite"></span>
           </div>
         </details>
-        <details class="bio-card" data-motion="reveal">
+        <details class="bio-card" data-motion="reveal" open>
           <summary class="bio-card__summary">
             <span class="bio-card__icon" aria-hidden="true"><i class="fa-solid fa-apple-whole"></i></span>
             <span class="bio-card__title">Нутрициолог</span>
@@ -746,7 +790,7 @@
             <span class="bio-copy__status" role="status" aria-live="polite"></span>
           </div>
         </details>
-        <details class="bio-card" data-motion="reveal">
+        <details class="bio-card" data-motion="reveal" open>
           <summary class="bio-card__summary">
             <span class="bio-card__icon" aria-hidden="true"><i class="fa-solid fa-dumbbell"></i></span>
             <span class="bio-card__title">Фитнес-тренер</span>
@@ -763,7 +807,7 @@
             <span class="bio-copy__status" role="status" aria-live="polite"></span>
           </div>
         </details>
-        <details class="bio-card" data-motion="reveal">
+        <details class="bio-card" data-motion="reveal" open>
           <summary class="bio-card__summary">
             <span class="bio-card__icon" aria-hidden="true"><i class="fa-solid fa-camera"></i></span>
             <span class="bio-card__title">Блогер</span>
@@ -780,7 +824,7 @@
             <span class="bio-copy__status" role="status" aria-live="polite"></span>
           </div>
         </details>
-        <details class="bio-card" data-motion="reveal">
+        <details class="bio-card" data-motion="reveal" open>
           <summary class="bio-card__summary">
             <span class="bio-card__icon" aria-hidden="true"><i class="fa-solid fa-bag-shopping"></i></span>
             <span class="bio-card__title">Партнёр с акцентом на продукцию</span>
@@ -797,7 +841,7 @@
             <span class="bio-copy__status" role="status" aria-live="polite"></span>
           </div>
         </details>
-        <details class="bio-card" data-motion="reveal">
+        <details class="bio-card" data-motion="reveal" open>
           <summary class="bio-card__summary">
             <span class="bio-card__icon" aria-hidden="true"><i class="fa-solid fa-user-plus"></i></span>
             <span class="bio-card__title">Партнёр с акцентом на рекрутинг</span>
@@ -814,7 +858,7 @@
             <span class="bio-copy__status" role="status" aria-live="polite"></span>
           </div>
         </details>
-        <details class="bio-card" data-motion="reveal">
+        <details class="bio-card" data-motion="reveal" open>
           <summary class="bio-card__summary">
             <span class="bio-card__icon" aria-hidden="true"><i class="fa-solid fa-wallet"></i></span>
             <span class="bio-card__title">Партнёр с акцентом на финансовые возможности</span>
@@ -831,7 +875,7 @@
             <span class="bio-copy__status" role="status" aria-live="polite"></span>
           </div>
         </details>
-        <details class="bio-card" data-motion="reveal">
+        <details class="bio-card" data-motion="reveal" open>
           <summary class="bio-card__summary">
             <span class="bio-card__icon" aria-hidden="true"><i class="fa-solid fa-arrow-trend-up"></i></span>
             <span class="bio-card__title">Партнёр с акцентом на личностный рост</span>
@@ -848,7 +892,7 @@
             <span class="bio-copy__status" role="status" aria-live="polite"></span>
           </div>
         </details>
-        <details class="bio-card" data-motion="reveal">
+        <details class="bio-card" data-motion="reveal" open>
           <summary class="bio-card__summary">
             <span class="bio-card__icon" aria-hidden="true"><i class="fa-solid fa-globe"></i></span>
             <span class="bio-card__title">Лидер международной команды</span>
@@ -865,7 +909,7 @@ Siberian Wellness | Бизнес без границ
             <span class="bio-copy__status" role="status" aria-live="polite"></span>
           </div>
         </details>
-        <details class="bio-card" data-motion="reveal">
+        <details class="bio-card" data-motion="reveal" open>
           <summary class="bio-card__summary">
             <span class="bio-card__icon" aria-hidden="true"><i class="fa-solid fa-gem"></i></span>
             <span class="bio-card__title">Универсальное премиальное позиционирование</span>
@@ -1098,6 +1142,33 @@ Siberian Wellness ↓</div>
           timer = setTimeout(() => { label.textContent = 'Копировать'; status.textContent = ''; }, 2500);
         });
       });
+    })();
+  </script>
+
+  <script>
+    (() => {
+      const rail = document.getElementById('bio-carousel');
+      if (!rail) return;
+      const previous = document.querySelector('[data-bio-direction="-1"]');
+      const next = document.querySelector('[data-bio-direction="1"]');
+      const cards = [...rail.querySelectorAll('.bio-card')];
+      const update = () => {
+        previous.disabled = rail.scrollLeft <= 2;
+        next.disabled = rail.scrollLeft >= rail.scrollWidth - rail.clientWidth - 2;
+      };
+      const move = direction => {
+        const first = cards[0];
+        if (!first) return;
+        const gap = parseFloat(getComputedStyle(rail).columnGap) || 0;
+        const step = first.getBoundingClientRect().width + gap;
+        rail.scrollBy({left: direction * step, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+      };
+      previous.addEventListener('click', () => move(-1));
+      next.addEventListener('click', () => move(1));
+      rail.addEventListener('scroll', update, {passive: true});
+      window.addEventListener('resize', update, {passive: true});
+      if ('ResizeObserver' in window) new ResizeObserver(update).observe(rail);
+      update();
     })();
   </script>
 </body>
