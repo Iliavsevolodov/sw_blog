@@ -641,6 +641,15 @@
       .format-card { transition: background-color 350ms ease, box-shadow 350ms ease; }
       .format-card__icon, .format-card__text, .format-card__text strong, .format-conclusion strong { transition: color 350ms ease; }
     }
+
+    .content-plan-link { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 48px; padding: 14px 24px; border-radius: 14px; background: var(--accent); color: var(--paper); text-decoration: none; font-size: 15px; font-weight: 600; }
+    .content-plan-link svg { width: 20px; height: 20px; }
+    .content-plan-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    @media (prefers-reduced-motion: no-preference) {
+      .content-plan-link { transition: transform 350ms var(--motion-ease), background-color 350ms ease, color 350ms ease; }
+      .content-plan-link:hover { transform: translateY(-2px); }
+      .content-plan-link:active { transform: scale(.97); }
+    }
   </style>
 </head>
 <body>
@@ -981,6 +990,17 @@ Siberian Wellness ↓</div>
         </li>
       </ul>
       <p class="lesson__intro format-conclusion" data-motion="reveal"><strong>Одну и ту же тему можно раскрывать в нескольких форматах.</strong> Например, сначала написать пост, а затем записать видео на эту же тему. Кто-то лучше воспринимает информацию визуально, кто-то любит читать, а кому-то важно услышать тебя и почувствовать твою энергетику.</p>
+    </section>
+
+    <section class="lesson" id="content-plan" aria-labelledby="content-plan-title">
+      <div class="lesson__heading">
+        <span class="lesson__number" aria-hidden="true">06</span>
+        <h2 class="lesson__title" id="content-plan-title">Контент-план наставника</h2>
+      </div>
+      <p class="lesson__intro" data-motion="reveal">Готовые темы для постов, видео, сторис и прямых эфиров.</p>
+      <div data-motion="reveal">
+        <a class="content-plan-link" href="./content-plan.html">Перейти <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></a>
+      </div>
     </section>
   </main>
 
