@@ -469,6 +469,19 @@
         50% { transform: translate3d(3px,calc(-1 * var(--drift)),0) rotate(calc(var(--angle) + var(--sway))) scale(1.035); }
       }
     }
+
+    /* Suppress Safari's native focus rectangle on the scroll destination only. */
+    #social-platforms:focus { outline: none; }
+    /* Continuous editorial underline, including animated word spans. */
+    .hero__underlined {
+      display: inline-block;
+      max-width: 100%;
+      border-bottom: .045em solid var(--accent);
+      padding-bottom: .045em;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .theme-ready .hero__underlined { transition: border-color 350ms ease; }
+    }
   </style>
 </head>
 <body>
@@ -498,7 +511,7 @@
         <span class="floating-social floating-social--9"><i class="fa-brands fa-vk" aria-hidden="true"></i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7c.5 7 4 11 9 11h1v-5c2 .2 3.8 2 5 5h4c-1.2-3-3.1-5.3-5-6 2-1.3 3.5-3.2 4-5h-3c-.8 2.5-2.7 4.5-5 5V7h-3v7C7 13 6 10 6 7Z"/></svg></span>
       </div>
       <div class="hero__content">
-        <h1 class="hero__title" id="hero-title">Упаковка себя как наставника <span class="hero__accent">в Siberian Wellness</span></h1>
+        <h1 class="hero__title" id="hero-title">Упаковка себя <span class="hero__underlined">как наставника</span> <span class="hero__accent">в Siberian Wellness</span></h1>
         <p class="hero__intro"><strong>Твои социальные сети — это твоя визитная карточка.</strong> Человек, попадая на твою страницу, должен понимать, кто ты, чем занимаешься, какие возможности предлагаешь и почему стоит развиваться именно с тобой.</p>
       </div>
       <a class="hero__next" href="#social-platforms" aria-label="Перейти к первому шагу">
