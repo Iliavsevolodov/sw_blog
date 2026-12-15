@@ -546,14 +546,15 @@
     .bio-card { min-width: 0; border-radius: 20px; background: var(--surface); color: var(--ink); }
     .bio-card__summary { list-style: none; display: flex; align-items: center; gap: 13px; padding: 18px; min-height: 76px; }
 
-    .bio-copy:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; border-radius: 16px; }
+    .bio-copy:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
     .bio-card__icon { flex: 0 0 38px; width: 38px; height: 38px; display: grid; place-items: center; color: var(--accent); font-size: 19px; }
     .bio-card__title { flex: 1; min-width: 0; font-size: clamp(14px, 1.65vw, 18px); font-weight: 700; line-height: 1.35; letter-spacing: -.025em; overflow-wrap: anywhere; }
 
     .bio-card__body { padding: 0 18px 18px; }
     .bio-card__text { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--paper); color: var(--body-text); padding: 16px; border-radius: 13px; font-size: clamp(13px, 1.4vw, 16px); line-height: 1.65; user-select: text; }
-    .bio-copy { display: inline-flex; gap: 7px; align-items: center; justify-content: center; min-height: 44px; margin-top: 12px; padding: 10px 15px; border: 0; border-radius: 12px; background: var(--accent); color: var(--paper); cursor: pointer; font: 600 12px var(--sans); }
-    .bio-copy svg { width: 16px; height: 16px; }
+    .bio-copy { display: inline-flex; gap: 6px; align-items: center; justify-content: center; min-height: 44px; margin-top: 12px; padding: 8px 2px; border: 0; border-radius: 6px; background: transparent; color: var(--body-text); cursor: pointer; font: 500 12px var(--sans); -webkit-tap-highlight-color: transparent; }
+    .bio-copy svg { width: 14px; height: 14px; }
+    @media (hover: hover) { .bio-copy:hover { color: var(--accent); } }
     .bio-copy__status { display: block; color: var(--body-text); font-size: 11px; }
     .bio-copy__status:empty { display: none; }
     @media (max-width: 720px) { .bio-examples { grid-template-columns: 1fr; gap: 10px; } }
