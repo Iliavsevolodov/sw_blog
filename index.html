@@ -33,11 +33,7 @@
       .hero__title { font-size: clamp(32px, 8.5vw, 50px); }
       .hero__intro { line-height: 1.65; }
     }
-    @media (prefers-reduced-motion: no-preference) {
-      .hero__title, .hero__intro { animation: reveal .85s cubic-bezier(.2,.7,.2,1) both; }
-      .hero__intro { animation-delay: .14s; }
-      @keyframes reveal { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
-    }
+
 
     .lesson { padding-block: clamp(40px, 7vw, 88px); }
     .lesson__heading { display: flex; align-items: flex-start; gap: clamp(14px, 2.5vw, 28px); margin-bottom: clamp(24px, 4vw, 44px); }
@@ -50,6 +46,82 @@
     @media (max-width: 600px) {
       .social-grid { grid-template-columns: 1fr; gap: 9px; }
       .social-card { min-height: 76px; padding: 16px 19px; border-radius: 18px; }
+    }
+
+    /* White Luxury Editorial — shared motion system */
+    :root {
+      --motion-ease: cubic-bezier(.22, 1, .36, 1);
+      --motion-fast: 280ms;
+      --motion-reveal: 820ms;
+    }
+    .motion-word { display: inline-block; vertical-align: baseline; }
+    .social-card { --rx: 0deg; --ry: 0deg; --lift: 0px; --scale: 1; position: relative; }
+    @media (prefers-reduced-motion: no-preference) {
+      .motion-ready .motion-pending { opacity: 0; }
+      .motion-ready .motion-pending:focus-within { opacity: 1; }
+      .motion-ready .motion-enter {
+        animation: editorial-enter var(--motion-reveal) var(--motion-ease) backwards;
+        animation-delay: var(--delay, 0ms);
+      }
+      .motion-ready .motion-enter .motion-word {
+        animation: word-rise 760ms var(--motion-ease) backwards;
+        animation-delay: calc(var(--delay, 0ms) + var(--word-delay, 0ms));
+      }
+      .motion-ready .motion-enter.social-card {
+        animation: card-arrive 850ms var(--motion-ease) backwards;
+        animation-delay: var(--delay, 0ms);
+      }
+      .motion-ready .motion-enter.social-card .social-card__icon {
+        animation: icon-arrive 900ms var(--motion-ease) backwards;
+        animation-delay: calc(var(--delay, 0ms) + 110ms);
+      }
+      .motion-ready .motion-enter.social-card > span:last-child {
+        animation: label-arrive 740ms var(--motion-ease) backwards;
+        animation-delay: calc(var(--delay, 0ms) + 180ms);
+      }
+      .social-card {
+        transform: perspective(850px) translateY(var(--lift)) scale(var(--scale)) rotateX(var(--rx)) rotateY(var(--ry));
+        transition: transform 440ms var(--motion-ease), box-shadow 440ms var(--motion-ease), background var(--motion-fast) ease;
+      }
+      .social-card__icon { transition: transform 500ms var(--motion-ease); }
+      .social-card__icon svg { transition: transform 500ms var(--motion-ease); }
+      .social-card > span:last-child { transition: transform 420ms var(--motion-ease); }
+      @media (hover: hover) and (pointer: fine) {
+        .social-card:hover {
+          --lift: -5px; --scale: 1.025;
+          background: #F7F8F5;
+          box-shadow: 0 16px 38px rgba(21,27,43,.07);
+        }
+        .social-card:hover .social-card__icon { transform: translateY(-2px) scale(1.13); }
+        .social-card:hover .social-card__icon svg { transform: rotate(-6deg); }
+        .social-card:hover > span:last-child { transform: translateX(3px); }
+      }
+      .social-card:active { --lift: 0px; --scale: .975; transition-duration: 140ms; }
+      @keyframes editorial-enter {
+        from { opacity: 0; transform: translate3d(0,20px,0); filter: blur(7px); }
+        to { opacity: 1; transform: none; filter: none; }
+      }
+      @keyframes word-rise {
+        from { opacity: 0; transform: translate3d(0,.42em,0) scale(.96); filter: blur(5px); }
+        to { opacity: 1; transform: none; filter: none; }
+      }
+      @keyframes card-arrive {
+        from { opacity: 0; transform: perspective(850px) translate3d(0,38px,-45px) scale(.94); }
+        to { opacity: 1; transform: perspective(850px) translate3d(0,0,0) scale(1); }
+      }
+      @keyframes icon-arrive {
+        0% { opacity: 0; transform: translate3d(-12px,8px,0) rotate(-14deg) scale(.72); }
+        65% { opacity: 1; transform: rotate(3deg) scale(1.08); }
+        100% { opacity: 1; transform: none; }
+      }
+      @keyframes label-arrive {
+        from { opacity: 0; transform: translateX(10px); }
+        to { opacity: 1; transform: none; }
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .motion-pending, .motion-enter { opacity: 1 !important; }
+      .motion-word, .social-card, .social-card__icon { animation: none !important; transition: none !important; transform: none !important; }
     }
   </style>
 </head>
@@ -74,5 +146,95 @@
       </ul>
     </section>
   </main>
+
+  <script>
+    (() => {
+      const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+      if (preference.matches || !('IntersectionObserver' in window)) return;
+      const splitWords = (element) => {
+        let index = 0;
+        const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+        const nodes = [];
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        nodes.forEach(node => {
+          if (!node.textContent.trim()) return;
+          const fragment = document.createDocumentFragment();
+          node.textContent.split(/(\\s+)/).forEach(part => {
+            if (!part || /^\\s+$/.test(part)) {
+              fragment.append(document.createTextNode(part));
+            } else {
+              const word = document.createElement('span');
+              word.className = 'motion-word';
+              word.style.setProperty('--word-delay', Math.min(index++ * 52, 420) + 'ms');
+              word.textContent = part;
+              fragment.append(word);
+            }
+          });
+          node.replaceWith(fragment);
+        });
+      };
+      const heroTitle = document.querySelector('.hero__title');
+      const heroIntro = document.querySelector('.hero__intro');
+      if (heroTitle) {
+        splitWords(heroTitle);
+        heroTitle.style.setProperty('--delay', '50ms');
+        heroTitle.classList.add('motion-enter');
+      }
+      if (heroIntro) {
+        heroIntro.style.setProperty('--delay', '390ms');
+        heroIntro.classList.add('motion-enter');
+      }
+      const selectors = '.lesson__heading, .social-card, [data-motion]';
+      const elements = [...document.querySelectorAll(selectors)];
+      const observer = new IntersectionObserver(entries => {
+        const visible = entries.filter(entry => entry.isIntersecting);
+        visible.sort((a,b) => a.boundingClientRect.top - b.boundingClientRect.top ||
+          a.boundingClientRect.left - b.boundingClientRect.left);
+        visible.forEach((entry, index) => {
+          const el = entry.target;
+          el.style.setProperty('--delay', Math.min(index * 85, 340) + 'ms');
+          el.classList.remove('motion-pending');
+          el.classList.add('motion-enter');
+          observer.unobserve(el);
+        });
+      }, { threshold: 0.12 });
+      elements.forEach(el => {
+        if (el.matches('.lesson__heading')) {
+          const heading = el.querySelector('.lesson__title');
+          if (heading) splitWords(heading);
+        }
+        if (el.dataset.motion === 'words') splitWords(el);
+        el.classList.add('motion-pending');
+        observer.observe(el);
+      });
+      document.documentElement.classList.add('motion-ready');
+      const revealAll = () => {
+        observer.disconnect();
+        elements.forEach(el => el.classList.remove('motion-pending'));
+        document.documentElement.classList.remove('motion-ready');
+      };
+      if (preference.addEventListener) preference.addEventListener('change', event => {
+        if (event.matches) revealAll();
+      });
+      if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        document.querySelectorAll('.social-card').forEach(card => {
+          card.addEventListener('pointermove', event => {
+            if (preference.matches || event.pointerType !== 'mouse') return;
+            const rect = card.getBoundingClientRect();
+            const x = (event.clientX - rect.left) / rect.width - .5;
+            const y = (event.clientY - rect.top) / rect.height - .5;
+            card.style.setProperty('--rx', (-y * 5).toFixed(2) + 'deg');
+            card.style.setProperty('--ry', (x * 5).toFixed(2) + 'deg');
+          }, { passive: true });
+          const reset = () => {
+            card.style.setProperty('--rx', '0deg');
+            card.style.setProperty('--ry', '0deg');
+          };
+          card.addEventListener('pointerleave', reset);
+          card.addEventListener('pointercancel', reset);
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
