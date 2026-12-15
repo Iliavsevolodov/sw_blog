@@ -48,7 +48,21 @@
       else if (media.addListener) media.addListener(onSystemChange);
     })();
   </script>
-  <link rel="stylesheet" href="./assets/content-library.css">
+  <link rel="stylesheet" href="./assets/content-library.css?v=2">
+  <style>
+    a.post-page__category, a.post-page__category:visited {
+      display: inline-flex; align-items: center; gap: 8px; max-width: 100%;
+      min-height: 34px; margin: 0 0 20px; padding: 6px 0;
+      font-family: var(--sans, Manrope, sans-serif); font-size: 12px; font-weight: 500;
+      line-height: 1.5; color: var(--body-text, #555B66); text-decoration: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .post-page__category svg { width: 15px; height: 15px; flex-shrink: 0; color: var(--accent); }
+    .post-page__category span { min-width: 0; overflow-wrap: anywhere; }
+    a.post-page__category:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+    @media (hover: hover) { a.post-page__category:hover { color: var(--accent); text-decoration: none; } }
+    @media (prefers-reduced-motion: no-preference) { .post-page__category svg { transition: transform 250ms ease; } .post-page__category:hover svg { transform: translateX(-3px); } }
+  </style>
 </head>
 <body>
   <header class="site-header">
@@ -67,7 +81,7 @@
   </div>
   </header>
   <main class="platform library post-page">
-    <a class="post-page__category" id="post-category" href="./content-plan.html">Библиотека контента</a>
+    <a class="post-page__category" id="post-category" href="./content-plan.html"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m7 7-7-7 7-7"/></svg><span id="post-category-label">Библиотека контента</span></a>
     <h1 class="library__title post-page__title" id="post-title">Публикация</h1>
     <article class="post-page__body" id="post-body"></article>
     <p class="post-page__empty" id="post-empty" hidden>Пример публикации пока не добавлен.</p>
@@ -84,7 +98,7 @@
       document.title = post.title + ' — Контент-план наставника';
       title.textContent = post.title;
       const category = document.getElementById('post-category');
-      category.textContent = post.category;
+      document.getElementById('post-category-label').textContent = post.category;
       category.href = './' + post.categoryPath;
       const back = document.querySelector('.header-plan-link');
       if (back) { back.href = category.href; back.firstChild.textContent = 'К темам '; }
