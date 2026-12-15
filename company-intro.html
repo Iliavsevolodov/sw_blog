@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Знакомство с Siberian Wellness — Контент-план наставника</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const media = window.matchMedia('(prefers-color-scheme: dark)');
+      let choice = null;
+      try { choice = localStorage.getItem('sw-blog-theme'); } catch (_) {}
+      if (choice !== 'light' && choice !== 'dark') choice = null;
+      const apply = () => {
+        const theme = choice || (media.matches ? 'dark' : 'light');
+        root.dataset.theme = theme;
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.content = theme === 'dark' ? '#111318' : '#ffffff';
+        const button = document.getElementById('theme-toggle');
+        if (button) {
+          const label = theme === 'dark' ? 'Включить светлую тему' : 'Включить тёмную тему';
+          button.setAttribute('aria-label', label);
+          button.title = label;
+          button.setAttribute('aria-pressed', String(theme === 'dark'));
+        }
+      };
+      apply();
+      document.addEventListener('DOMContentLoaded', () => {
+        const button = document.getElementById('theme-toggle');
+        if (!button) return;
+        apply();
+        button.hidden = false;
+        button.addEventListener('click', () => {
+          choice = root.dataset.theme === 'dark' ? 'light' : 'dark';
+          try { localStorage.setItem('sw-blog-theme', choice); } catch (_) {}
+          apply();
+        });
+        requestAnimationFrame(() => root.classList.add('theme-ready'));
+      });
+      const onSystemChange = () => { if (!choice) apply(); };
+      if (media.addEventListener) media.addEventListener('change', onSystemChange);
+      else if (media.addListener) media.addListener(onSystemChange);
+    })();
+  </script>
+  <link rel="stylesheet" href="./assets/content-library.css">
+</head>
+<body>
+  <header class="site-header">
+  <div class="theme-toolbar">
+    <div class="guide-credit">
+      <span>Гайд от Ильи Всеволодов</span>
+      <span class="guide-credit__handle">@ilya_vsevolodov</span>
+    </div>
+    <div class="header-actions">
+      <a class="header-plan-link" href="./content-plan.html">К библиотеке <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m7 7-7-7 7-7"/></svg></a>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Включить тёмную тему" aria-pressed="false" hidden>
+      <svg class="theme-toggle__moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 13.35A9 9 0 0 1 10.65 3.1a9 9 0 1 0 10.25 10.25Z"/></svg>
+      <svg class="theme-toggle__sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+    </button>
+    </div>
+  </div>
+  </header>
+  <main class="platform library">
+    <h1 class="library__title">Знакомство с Siberian Wellness</h1>
+    <p class="lesson__intro library__intro">Готовые темы и примеры публикаций.</p>
+    <div id="content-library">
+      <section class="library-category" id="company-intro" aria-labelledby="company-intro-title">
+        <div class="library-category__heading">
+          <span class="library-category__icon" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-8M12 17C3 17 2 10 3 4c6 0 10 3 9 10M12 14c0-6 4-10 10-10 0 7-3 11-10 11"/></svg></span>
+          <div class="library-category__label">
+            <h2 id="company-intro-title" class="library-category__title">Темы для публикаций</h2>
+            <span class="library-category__count">10 тем</span>
+          </div>
+        </div>
+        <ul class="library-topics">
+          <li class="library-topic">
+            <span class="library-topic__bullet" aria-hidden="true">📌</span>
+            <span class="library-topic__text">История компании и её развитие.</span>
+            <button type="button" class="library-topic__copy" aria-label="Скопировать тему 1" title="Копировать"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button>
+          </li>
+          <li class="library-topic">
+            <span class="library-topic__bullet" aria-hidden="true">📌</span>
+            <span class="library-topic__text">Почему Siberian Wellness — мой выбор.</span>
+            <button type="button" class="library-topic__copy" aria-label="Скопировать тему 2" title="Копировать"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button>
+          </li>
+          <li class="library-topic">
+            <span class="library-topic__bullet" aria-hidden="true">📌</span>
+            <span class="library-topic__text">Международные возможности компании.</span>
+            <button type="button" class="library-topic__copy" aria-label="Скопировать тему 3" title="Копировать"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button>
+          </li>
+          <li class="library-topic">
+            <span class="library-topic__bullet" aria-hidden="true">📌</span>
+            <span class="library-topic__text">Собственные разработки, научный центр и производство.</span>
+            <button type="button" class="library-topic__copy" aria-label="Скопировать тему 4" title="Копировать"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button>
+          </li>
+          <li class="library-topic">
+            <span class="library-topic__bullet" aria-hidden="true">📌</span>
+            <span class="library-topic__text">Как создаётся продукция Siberian Wellness.</span>
+            <button type="button" class="library-topic__copy" aria-label="Скопировать тему 5" title="Копировать"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button>
+          </li>
+          <li class="library-topic">
+            <span class="library-topic__bullet" aria-hidden="true">📌</span>
+            <span class="library-topic__text">Почему продукты регулярного потребления — основа нашего бизнеса.</span>
+            <button type="button" class="library-topic__copy" aria-label="Скопировать тему 6" title="Копировать"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button>
+          </li>
+          <li class="library-topic">
+            <span class="library-topic__bullet" aria-hidden="true">📌</span>
+            <span class="library-topic__text">Обзор интернет-магазина и фирменного магазина.</span>
+            <button type="button" class="library-topic__copy" aria-label="Скопировать тему 7" title="Копировать"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button>
+          </li>
+          <li class="library-topic">
+            <span class="library-topic__bullet" aria-hidden="true">📌</span>
+            <span class="library-topic__text">Философия Wellness: здоровье, красота, активное долголетие и качество жизни.</span>
+            <button type="button" class="library-topic__copy" aria-label="Скопировать тему 8" title="Копировать"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button>
+          </li>
+          <li class="library-topic">
+            <span class="library-topic__bullet" aria-hidden="true">📌</span>
+            <span class="library-topic__text">Экологическая миссия компании и фонд «Мир вокруг тебя».</span>
+            <button type="button" class="library-topic__copy" aria-label="Скопировать тему 9" title="Копировать"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button>
+          </li>
+          <li class="library-topic">
+            <span class="library-topic__bullet" aria-hidden="true">📌</span>
+            <span class="library-topic__text">Что происходит внутри компании: события, обучения, путешествия, признания.</span>
+            <button type="button" class="library-topic__copy" aria-label="Скопировать тему 10" title="Копировать"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button>
+          </li>
+        </ul>
+        <p class="library-category__status" role="status" aria-live="polite"></p>
+      </section>
+      <div id="post-examples"></div>
+    </div>
+  </main>
+  <script>
+    (() => {
+      const library = document.getElementById('content-library');
+      if (!library) return;
+      const timers = new WeakMap();
+      library.addEventListener('click', async event => {
+        const button = event.target.closest('.library-topic__copy');
+        if (!button) return;
+        const text = button.closest('.library-topic').querySelector('.library-topic__text').textContent.trim();
+        const status = button.closest('.library-category').querySelector('.library-category__status');
+        const original = button.dataset.original || button.innerHTML;
+        button.dataset.original = original;
+        clearTimeout(timers.get(button));
+        try {
+          if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(text);
+          else {
+            const field = document.createElement('textarea');
+            field.value = text;
+            field.style.cssText = 'position:fixed;left:0;top:0;opacity:0;';
+            document.body.append(field);
+            field.select();
+            let ok;
+            try { ok = document.execCommand('copy'); }
+            finally { field.remove(); button.focus({preventScroll:true}); }
+            if (!ok) throw Error('Copy unavailable');
+          }
+          button.dataset.copied = 'true';
+          button.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>';
+          status.textContent = 'Тема скопирована';
+        } catch (_) { status.textContent = 'Не удалось скопировать. Выдели текст вручную.'; }
+        timers.set(button, setTimeout(() => { button.innerHTML = original; delete button.dataset.copied; status.textContent = ''; }, 2000));
+      });
+    })();
+  </script>
+</body>
+</html>
