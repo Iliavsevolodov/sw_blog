@@ -392,6 +392,83 @@
     @media (hover: hover) {
       .hero__next:hover { background: var(--surface-hover); }
     }
+
+    /* Floating social icons — editorial cover, responsive depth and motion */
+    .hero {
+      position: relative;
+      isolation: isolate;
+      --hero-clearance: clamp(150px, 20vh, 190px);
+    }
+    .hero__content { grid-column: 1; position: relative; z-index: 2; }
+    .hero__next { grid-column: 1; position: relative; z-index: 3; }
+    .hero__floating {
+      grid-column: 1;
+      position: relative;
+      align-self: stretch;
+      min-width: 0;
+      min-height: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .hero__floating--top { grid-row: 1; }
+    .hero__floating--bottom { grid-row: 3; }
+    .floating-social {
+      --tile-size: clamp(52px, 6vw, 82px);
+      --angle: -9deg;
+      --drift: 10px;
+      --sway: 5deg;
+      --duration: 7s;
+      --phase: -1s;
+      --tile-opacity: .84;
+      position: absolute;
+      display: grid;
+      place-items: center;
+      width: var(--tile-size);
+      aspect-ratio: 1;
+      border-radius: 27%;
+      background: var(--surface);
+      color: var(--accent);
+      border: 1px solid var(--divider);
+      box-shadow: 0 12px 32px var(--card-shadow);
+      opacity: var(--tile-opacity);
+      transform: rotate(var(--angle));
+    }
+    .floating-social > i { display: none; font-size: calc(var(--tile-size) * .45); line-height: 1; }
+    .floating-social > svg { width: 45%; height: 45%; }
+    .brand-icons-ready .floating-social > i { display: inline-block; }
+    .brand-icons-ready .floating-social > svg { display: none; }
+    .floating-social--1 { left: 7%; bottom: 20px; --angle: -12deg; --phase: -1.2s; }
+    .floating-social--2 { left: 30%; bottom: 52px; --tile-size: clamp(44px, 4.7vw, 64px); --angle: 13deg; --tile-opacity: .46; filter: blur(1.7px); --duration: 9s; --phase: -4s; }
+    .floating-social--3 { right: 28%; bottom: 22px; --angle: -6deg; --duration: 8s; --phase: -2.8s; }
+    .floating-social--4 { right: 6%; bottom: 48px; --angle: 12deg; --phase: -5s; }
+    .floating-social--5 { left: 4%; top: 26px; --tile-size: clamp(42px, 4.5vw, 62px); --angle: 10deg; --tile-opacity: .48; filter: blur(1.5px); --duration: 9.5s; --phase: -3s; }
+    .floating-social--6 { left: 23%; bottom: 26px; --angle: -11deg; --duration: 7.5s; --phase: -4.2s; }
+    .floating-social--7 { left: 39%; top: 20px; --tile-size: clamp(34px, 3.8vw, 52px); --angle: 14deg; --tile-opacity: .37; filter: blur(2px); --duration: 10s; --phase: -6s; }
+    .floating-social--8 { right: 22%; bottom: 32px; --angle: 9deg; --phase: -2.2s; }
+    .floating-social--9 { right: 4%; top: 25px; --tile-size: clamp(46px, 5vw, 68px); --angle: -14deg; --duration: 8.5s; --phase: -5.2s; }
+    @media (max-width: 600px) {
+      .hero { --hero-clearance: 148px; }
+      .floating-social { --tile-size: 44px; --drift: 5px; --sway: 4deg; }
+      .floating-social--1 { left: 1%; bottom: 12px; }
+      .floating-social--2 { left: 27%; bottom: 17px; --tile-size: 36px; }
+      .floating-social--3 { right: 25%; bottom: 9px; --tile-size: 41px; }
+      .floating-social--4 { right: 1%; bottom: 16px; }
+      .floating-social--5 { left: 0; top: 22px; --tile-size: 37px; }
+      .floating-social--6 { left: 19%; bottom: 24px; }
+      .floating-social--7 { left: 43%; top: 13px; --tile-size: 30px; }
+      .floating-social--8 { right: 18%; bottom: 23px; --tile-size: 42px; }
+      .floating-social--9 { right: 0; top: 25px; --tile-size: 35px; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .floating-social {
+        animation: social-drift var(--duration) ease-in-out var(--phase) infinite;
+        transition: background-color 350ms ease, color 350ms ease, border-color 350ms ease, box-shadow 350ms ease;
+      }
+      @keyframes social-drift {
+        0%, 100% { transform: translate3d(0,0,0) rotate(var(--angle)) scale(1); }
+        50% { transform: translate3d(3px,calc(-1 * var(--drift)),0) rotate(calc(var(--angle) + var(--sway))) scale(1.035); }
+      }
+    }
   </style>
 </head>
 <body>
@@ -407,6 +484,19 @@
   </div>
   <main class="platform">
     <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__floating hero__floating--top" aria-hidden="true">
+        <span class="floating-social floating-social--1"><i class="fa-brands fa-telegram" aria-hidden="true"></i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m22 3-7 18-4-8-8-4 19-6Z"/><path d="m22 3-11 10"/></svg></span>
+        <span class="floating-social floating-social--2"><i class="fa-brands fa-instagram" aria-hidden="true"></i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></span>
+        <span class="floating-social floating-social--3"><i class="fa-brands fa-vk" aria-hidden="true"></i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7c.5 7 4 11 9 11h1v-5c2 .2 3.8 2 5 5h4c-1.2-3-3.1-5.3-5-6 2-1.3 3.5-3.2 4-5h-3c-.8 2.5-2.7 4.5-5 5V7h-3v7C7 13 6 10 6 7Z"/></svg></span>
+        <span class="floating-social floating-social--4"><i class="fa-brands fa-youtube" aria-hidden="true"></i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="m10 9 5 3-5 3Z"/></svg></span>
+      </div>
+      <div class="hero__floating hero__floating--bottom" aria-hidden="true">
+        <span class="floating-social floating-social--5"><i class="fa-brands fa-threads" aria-hidden="true"></i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18.5 8C17.8 4.6 15.6 3 12 3 7 3 4 6.2 4 12s3 9 8 9c4.3 0 7.5-2.2 7.5-5.8 0-3.1-2.7-5-6.1-5-3 0-5.2 1.2-5.2 3.5 0 2 1.5 3 3.5 3 3 0 4.3-2.6 4.3-5.8C16 7.6 14.5 6.5 12 6.5c-1.5 0-2.7.7-3.4 1.7"/></svg></span>
+        <span class="floating-social floating-social--6"><i class="fa-brands fa-instagram" aria-hidden="true"></i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></span>
+        <span class="floating-social floating-social--7"><i class="fa-brands fa-telegram" aria-hidden="true"></i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m22 3-7 18-4-8-8-4 19-6Z"/><path d="m22 3-11 10"/></svg></span>
+        <span class="floating-social floating-social--8"><i class="fa-brands fa-youtube" aria-hidden="true"></i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="m10 9 5 3-5 3Z"/></svg></span>
+        <span class="floating-social floating-social--9"><i class="fa-brands fa-vk" aria-hidden="true"></i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7c.5 7 4 11 9 11h1v-5c2 .2 3.8 2 5 5h4c-1.2-3-3.1-5.3-5-6 2-1.3 3.5-3.2 4-5h-3c-.8 2.5-2.7 4.5-5 5V7h-3v7C7 13 6 10 6 7Z"/></svg></span>
+      </div>
       <div class="hero__content">
         <h1 class="hero__title" id="hero-title">Упаковка себя как наставника <span class="hero__accent">в Siberian Wellness</span></h1>
         <p class="hero__intro"><strong>Твои социальные сети — это твоя визитная карточка.</strong> Человек, попадая на твою страницу, должен понимать, кто ты, чем занимаешься, какие возможности предлагаешь и почему стоит развиваться именно с тобой.</p>
