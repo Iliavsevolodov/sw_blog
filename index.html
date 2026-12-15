@@ -504,6 +504,21 @@
       .typewriter-active .typing-caret::after { display: none; }
       .typewriter-active .hero__underlined { border-bottom-color: var(--accent); }
     }
+    .profile-example {
+      margin: 0;
+      max-width: 760px;
+      padding: clamp(8px, 1.5vw, 14px);
+      border: 1px solid var(--divider);
+      background: var(--surface);
+      border-radius: 22px;
+      overflow: hidden;
+    }
+    .profile-example img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 13px;
+    }
   </style>
 </head>
 <body>
@@ -562,6 +577,9 @@
         <h2 class="lesson__title" id="avatar-title">Аватарка</h2>
       </div>
       <p class="lesson__intro" data-motion="reveal">Твоё лицо. Качественная, привлекательная фотография, на которой тебя хорошо видно. Люди должны запоминать тебя и узнавать.</p>
+      <figure class="profile-example" data-motion="reveal">
+        <img src="./assets/instagram-profile.webp" alt="Скриншот профиля Instagram Ильи Всеволодова с фотографией на аватарке" width="540" height="156" loading="lazy" decoding="async">
+      </figure>
     </section>
   </main>
 
