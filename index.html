@@ -7,7 +7,7 @@
   <title>Упаковка себя как наставника в Siberian Wellness</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
 
   <script>
@@ -266,10 +266,45 @@
     @media (prefers-reduced-motion: no-preference) {
       .theme-ready .lesson__intro { transition: color 350ms ease; }
     }
+
+    /* Minimal author credit aligned to the content and theme toggle */
+    .theme-toolbar {
+      left: 50%;
+      right: auto;
+      transform: translateX(-50%);
+      width: min(100%, var(--content));
+      padding-inline: var(--gutter);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .guide-credit {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+      min-width: 0;
+      color: var(--body-text);
+      font-size: 12px;
+      font-weight: 300;
+      line-height: 1.4;
+      letter-spacing: .005em;
+    }
+    .guide-credit__handle { color: inherit; font-size: 11px; }
+    .theme-toggle { flex-shrink: 0; }
+    @media (prefers-reduced-motion: no-preference) {
+      .guide-credit { animation: editorial-enter 700ms var(--motion-ease) backwards; }
+      .theme-ready .guide-credit { transition: color 350ms ease; }
+    }
   </style>
 </head>
 <body>
   <div class="theme-toolbar">
+    <div class="guide-credit">
+      <span>Гайд от Ильи Всеволодов</span>
+      <span class="guide-credit__handle">@ilya_vsevolodov</span>
+    </div>
     <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Включить тёмную тему" aria-pressed="false" hidden>
       <svg class="theme-toggle__moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 13.35A9 9 0 0 1 10.65 3.1a9 9 0 1 0 10.25 10.25Z"/></svg>
       <svg class="theme-toggle__sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
