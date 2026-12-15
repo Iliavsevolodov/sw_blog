@@ -328,6 +328,70 @@
     @media (prefers-reduced-motion: no-preference) {
       .theme-ready .theme-toolbar::after { transition: background-color 350ms ease; }
     }
+
+    /* Full-viewport editorial cover */
+    .hero {
+      --hero-clearance: clamp(100px, 14vh, 132px);
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      grid-template-rows: minmax(var(--hero-clearance), 1fr) auto minmax(var(--hero-clearance), 1fr);
+      align-items: center;
+      justify-content: stretch;
+      padding-block: 0;
+      text-align: center;
+    }
+    .hero__content {
+      grid-row: 2;
+      width: 100%;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .hero__title { max-width: 940px; margin-inline: auto; overflow-wrap: anywhere; }
+    .hero__intro { margin-inline: auto; }
+    .hero__next {
+      grid-row: 3;
+      align-self: end;
+      justify-self: center;
+      display: grid;
+      place-items: center;
+      width: 58px;
+      height: 58px;
+      margin-bottom: max(28px, calc(env(safe-area-inset-bottom) + 12px));
+      border-radius: 50%;
+      border: 1px solid var(--divider);
+      background: var(--surface);
+      color: var(--accent);
+      text-decoration: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .hero__next svg { width: 27px; height: 27px; }
+    .hero__next:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    #social-platforms { min-height: 100vh; min-height: 100svh; scroll-margin-top: 0; }
+    @media (max-width: 600px) {
+      .hero { --hero-clearance: 104px; }
+      .hero__title { font-size: clamp(30px, 8.5vw, 50px); }
+      .hero__intro { margin-top: clamp(20px, 3.5vh, 32px); }
+      .hero__next { width: 52px; height: 52px; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      html { scroll-behavior: smooth; }
+      .hero__next {
+        animation: editorial-enter 800ms var(--motion-ease) 750ms backwards;
+        transition: background-color 350ms ease, color 350ms ease, border-color 350ms ease, transform 300ms var(--motion-ease);
+      }
+      .hero__next svg { animation: next-arrow-float 2s ease-in-out 1.5s infinite; }
+      .hero__next:active { transform: scale(.92); }
+      @keyframes next-arrow-float {
+        0%, 100% { transform: translateY(-3px); }
+        50% { transform: translateY(4px); }
+      }
+    }
+    @media (hover: hover) {
+      .hero__next:hover { background: var(--surface-hover); }
+    }
   </style>
 </head>
 <body>
@@ -343,11 +407,16 @@
   </div>
   <main class="platform">
     <section class="hero" aria-labelledby="hero-title">
-      <h1 class="hero__title" id="hero-title">Упаковка себя как наставника <span class="hero__accent">в Siberian Wellness</span></h1>
-      <p class="hero__intro"><strong>Твои социальные сети — это твоя визитная карточка.</strong> Человек, попадая на твою страницу, должен понимать, кто ты, чем занимаешься, какие возможности предлагаешь и почему стоит развиваться именно с тобой.</p>
+      <div class="hero__content">
+        <h1 class="hero__title" id="hero-title">Упаковка себя как наставника <span class="hero__accent">в Siberian Wellness</span></h1>
+        <p class="hero__intro"><strong>Твои социальные сети — это твоя визитная карточка.</strong> Человек, попадая на твою страницу, должен понимать, кто ты, чем занимаешься, какие возможности предлагаешь и почему стоит развиваться именно с тобой.</p>
+      </div>
+      <a class="hero__next" href="#social-platforms" aria-label="Перейти к первому шагу">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15m-6-6 6 6 6-6"/></svg>
+      </a>
     </section>
 
-    <section class="lesson" id="social-platforms" aria-labelledby="social-title">
+    <section class="lesson" id="social-platforms" aria-labelledby="social-title" tabindex="-1">
       <div class="lesson__heading">
         <span class="lesson__number" aria-hidden="true">01</span>
         <h2 class="lesson__title" id="social-title">Выбираем социальные площадки</h2>
