@@ -650,19 +650,66 @@
       .content-plan-link:hover { transform: translateY(-2px); }
       .content-plan-link:active { transform: scale(.97); }
     }
+
+    /* Persistent site header */
+    :root { --header-height: calc(76px + env(safe-area-inset-top, 0px)); }
+    .site-header {
+      position: fixed; inset: 0 0 auto; z-index: 100;
+      padding-top: env(safe-area-inset-top, 0px);
+      background: var(--paper);
+      background: color-mix(in srgb, var(--paper) 94%, transparent);
+      -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+    }
+    .site-header .theme-toolbar {
+      position: relative; top: auto; right: auto; left: auto; transform: none;
+      margin-inline: auto; min-height: 76px; gap: 12px;
+      padding-block: 12px;
+    }
+    .site-header .theme-toolbar::after { bottom: 0; }
+    .header-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .header-plan-link {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      min-height: 42px; padding: 10px 14px; border-radius: 12px;
+      background: var(--accent); color: var(--paper); text-decoration: none;
+      font-size: 12px; font-weight: 600; white-space: nowrap;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .header-plan-link svg { width: 15px; height: 15px; flex-shrink: 0; }
+    .header-plan-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .lesson, #social-platforms { scroll-margin-top: calc(var(--header-height) + 10px); }
+    .library { padding-top: calc(var(--header-height) + clamp(32px, 5vw, 72px)); }
+    @media (max-width: 600px) {
+      .site-header .theme-toolbar { padding-inline: clamp(14px, 4vw, 24px); gap: 8px; }
+      .site-header .theme-toolbar::after { left: clamp(14px, 4vw, 24px); right: clamp(14px, 4vw, 24px); }
+      .site-header .guide-credit { font-size: 10px; }
+      .site-header .guide-credit__handle { font-size: 10px; }
+      .header-actions { gap: 7px; }
+      .header-plan-link { padding-inline: 9px; font-size: 11px; gap: 4px; }
+      .site-header .theme-toggle { width: 40px; height: 40px; }
+    }
+    @media (max-width: 350px) { .header-plan-link svg { display: none; } }
+    @media (prefers-reduced-motion: no-preference) {
+      .site-header, .header-plan-link { transition: background-color 350ms ease, color 350ms ease; }
+      .header-plan-link:active { transform: scale(.97); }
+    }
   </style>
 </head>
 <body>
+  <header class="site-header">
   <div class="theme-toolbar">
     <div class="guide-credit">
       <span>Гайд от Ильи Всеволодов</span>
       <span class="guide-credit__handle">@ilya_vsevolodov</span>
     </div>
+    <div class="header-actions">
+      <a class="header-plan-link" href="./content-plan.html">Контент-план <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></a>
     <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Включить тёмную тему" aria-pressed="false" hidden>
       <svg class="theme-toggle__moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 13.35A9 9 0 0 1 10.65 3.1a9 9 0 1 0 10.25 10.25Z"/></svg>
       <svg class="theme-toggle__sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
     </button>
+    </div>
   </div>
+  </header>
   <main class="platform">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero__floating hero__floating--top" aria-hidden="true">
