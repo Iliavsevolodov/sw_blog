@@ -68,6 +68,14 @@
     .post-page__body p { margin: 0 0 1em; white-space: pre-wrap; }
     .post-page__body p:last-child { margin-bottom: 0; }
     .post-page__body p:first-child { font-weight: 700; color: var(--ink); }
+    .post-page__actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; max-width: 780px; margin: clamp(24px, 4vw, 40px) 0 12px; }
+    .post-page__actions .post-page__example-label { margin: 0; }
+    .post-page__actions + .post-page__body { margin-top: 0; }
+    .post-page__copy { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 6px 0 6px 8px; border: 0; background: transparent; color: var(--body-text); font: 500 12px var(--sans); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .post-page__copy[hidden] { display: none; }
+    .post-page__copy svg { width: 15px; height: 15px; flex-shrink: 0; }
+    .post-page__copy:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 5px; }
+    @media (hover: hover) { .post-page__copy:hover { color: var(--accent); } }
   </style>
 </head>
 <body>
@@ -89,7 +97,10 @@
   <main class="platform library post-page">
     <a class="post-page__category" id="post-category" href="./content-plan.html"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m7 7-7-7 7-7"/></svg><span id="post-category-label">Библиотека контента</span></a>
     <h1 class="library__title post-page__title" id="post-title">Публикация</h1>
-    <p class="post-page__example-label">Пример поста</p>
+    <div class="post-page__actions">
+      <p class="post-page__example-label">Пример поста</p>
+      <button type="button" class="post-page__copy" id="post-copy" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span id="post-copy-label" aria-live="polite">Копировать</span></button>
+    </div>
     <article class="post-page__body" id="post-body"></article>
     <p class="post-page__empty" id="post-empty" hidden>Пример публикации пока не добавлен.</p>
   </main>
@@ -118,6 +129,29 @@
         });
       }
       empty.hidden = Boolean(post.body);
+      const copy = document.getElementById('post-copy');
+      const copyLabel = document.getElementById('post-copy-label');
+      copy.hidden = !post.body;
+      let copyTimer;
+      copy.addEventListener('click', async () => {
+        clearTimeout(copyTimer);
+        try {
+          if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(post.body);
+          else {
+            const field = document.createElement('textarea');
+            field.value = post.body;
+            field.style.cssText = 'position:fixed;left:0;top:0;opacity:0;';
+            document.body.append(field);
+            field.select();
+            let ok;
+            try { ok = document.execCommand('copy'); }
+            finally { field.remove(); copy.focus({preventScroll:true}); }
+            if (!ok) throw Error('Copy unavailable');
+          }
+          copyLabel.textContent = 'Скопировано';
+        } catch (_) { copyLabel.textContent = 'Не удалось скопировать'; }
+        copyTimer = setTimeout(() => { copyLabel.textContent = 'Копировать'; }, 2200);
+      });
     })();
   </script>
 </body>
