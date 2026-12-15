@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Упаковка себя как наставника в Siberian Wellness</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #ffffff;
+      --ink: #151B2B;
+      --muted: #81858F;
+      --accent: #173A2B;
+      --sans: Manrope, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --gutter: clamp(24px, 7vw, 112px);
+      --content: 1240px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+    .platform { width: min(100%, var(--content)); margin-inline: auto; padding-inline: var(--gutter); }
+    .hero { min-height: 76vh; min-height: 76svh; display: flex; flex-direction: column; justify-content: center; padding-block: clamp(72px, 12vh, 156px); }
+    .hero__title { margin: 0; max-width: 100%; font-size: clamp(36px, 6.7vw, 88px); font-weight: 800; line-height: 1.07; letter-spacing: -.065em; text-wrap: balance; }
+    .hero__accent { display: block; margin-top: .13em; color: var(--accent); font-family: var(--serif); font-size: 1.07em; font-weight: 500; font-style: italic; line-height: 1; letter-spacing: -.035em; }
+    .hero__intro { margin: clamp(28px, 4vw, 52px) 0 0; max-width: 710px; font-size: clamp(16px, 1.8vw, 23px); line-height: 1.75; letter-spacing: -.025em; color: #555B66; font-weight: 500; text-wrap: pretty; }
+    .hero__intro strong { color: var(--ink); font-weight: 700; }
+    @media (max-width: 600px) {
+      .hero { min-height: 72svh; padding-block: 80px 64px; }
+      .hero__title { font-size: clamp(32px, 8.5vw, 50px); }
+      .hero__intro { line-height: 1.65; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .hero__title, .hero__intro { animation: reveal .85s cubic-bezier(.2,.7,.2,1) both; }
+      .hero__intro { animation-delay: .14s; }
+      @keyframes reveal { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    }
+  </style>
+</head>
+<body>
+  <main class="platform">
+    <section class="hero" aria-labelledby="hero-title">
+      <h1 class="hero__title" id="hero-title">Упаковка себя как наставника <span class="hero__accent">в Siberian Wellness</span></h1>
+      <p class="hero__intro"><strong>Твои социальные сети — это твоя визитная карточка.</strong> Человек, попадая на твою страницу, должен понимать, кто ты, чем занимаешься, какие возможности предлагаешь и почему стоит развиваться именно с тобой.</p>
+    </section>
+  </main>
+</body>
+</html>
