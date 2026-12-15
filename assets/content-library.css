@@ -676,3 +676,16 @@
       .library-topic__copy:active { transform: scale(.9); }
     }
   
+/* Clickable topic navigation */
+.library-topic__link { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; min-height: 44px; color: var(--ink); text-decoration: none; border-radius: 8px; }
+.library-topic__link .library-topic__text { flex: 1; }
+.library-topic__arrow { width: 18px; height: 18px; flex-shrink: 0; color: var(--accent); }
+.library-topic__link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (hover: hover) { .library-topic__link:hover .library-topic__text { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; } }
+@media (max-width: 600px) { .library-topic__link { gap: 9px; } .library-topic__arrow { width: 16px; height: 16px; } }
+.post-page__category { display: block; margin-bottom: 16px; color: var(--body-text); font-size: 13px; font-weight: 500; text-decoration: none; }
+.post-page__title { font-size: clamp(30px,5vw,58px); overflow-wrap: anywhere; }
+.post-page__body { margin-top: clamp(28px,5vw,52px); max-width: 780px; color: var(--body-text); font-size: clamp(16px,1.8vw,20px); line-height: 1.75; white-space: pre-wrap; overflow-wrap: anywhere; }
+.post-page__body:empty { display: none; }
+.post-page__empty { margin-top: 32px; color: var(--body-text); font-size: 14px; }
+.post-page__empty[hidden] { display: none; }

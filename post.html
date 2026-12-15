@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Публикация — Контент-план наставника</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const media = window.matchMedia('(prefers-color-scheme: dark)');
+      let choice = null;
+      try { choice = localStorage.getItem('sw-blog-theme'); } catch (_) {}
+      if (choice !== 'light' && choice !== 'dark') choice = null;
+      const apply = () => {
+        const theme = choice || (media.matches ? 'dark' : 'light');
+        root.dataset.theme = theme;
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.content = theme === 'dark' ? '#111318' : '#ffffff';
+        const button = document.getElementById('theme-toggle');
+        if (button) {
+          const label = theme === 'dark' ? 'Включить светлую тему' : 'Включить тёмную тему';
+          button.setAttribute('aria-label', label);
+          button.title = label;
+          button.setAttribute('aria-pressed', String(theme === 'dark'));
+        }
+      };
+      apply();
+      document.addEventListener('DOMContentLoaded', () => {
+        const button = document.getElementById('theme-toggle');
+        if (!button) return;
+        apply();
+        button.hidden = false;
+        button.addEventListener('click', () => {
+          choice = root.dataset.theme === 'dark' ? 'light' : 'dark';
+          try { localStorage.setItem('sw-blog-theme', choice); } catch (_) {}
+          apply();
+        });
+        requestAnimationFrame(() => root.classList.add('theme-ready'));
+      });
+      const onSystemChange = () => { if (!choice) apply(); };
+      if (media.addEventListener) media.addEventListener('change', onSystemChange);
+      else if (media.addListener) media.addListener(onSystemChange);
+    })();
+  </script>
+  <link rel="stylesheet" href="./assets/content-library.css">
+</head>
+<body>
+  <header class="site-header">
+  <div class="theme-toolbar">
+    <div class="guide-credit">
+      <span>Гайд от Ильи Всеволодов</span>
+      <span class="guide-credit__handle">@ilya_vsevolodov</span>
+    </div>
+    <div class="header-actions">
+      <a class="header-plan-link" href="./content-plan.html">К библиотеке <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m7 7-7-7 7-7"/></svg></a>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Включить тёмную тему" aria-pressed="false" hidden>
+      <svg class="theme-toggle__moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 13.35A9 9 0 0 1 10.65 3.1a9 9 0 1 0 10.25 10.25Z"/></svg>
+      <svg class="theme-toggle__sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+    </button>
+    </div>
+  </div>
+  </header>
+  <main class="platform library post-page">
+    <a class="post-page__category" id="post-category" href="./content-plan.html">Библиотека контента</a>
+    <h1 class="library__title post-page__title" id="post-title">Публикация</h1>
+    <article class="post-page__body" id="post-body"></article>
+    <p class="post-page__empty" id="post-empty" hidden>Пример публикации пока не добавлен.</p>
+  </main>
+  <script src="./assets/posts.js"></script>
+  <script>
+    (() => {
+      const id = new URLSearchParams(location.search).get('topic');
+      const posts = window.SW_POSTS || {};
+      const post = Object.prototype.hasOwnProperty.call(posts, id) ? posts[id] : null;
+      const title = document.getElementById('post-title');
+      const empty = document.getElementById('post-empty');
+      if (!post) { title.textContent = 'Тема не найдена'; return; }
+      document.title = post.title + ' — Контент-план наставника';
+      title.textContent = post.title;
+      const category = document.getElementById('post-category');
+      category.textContent = post.category;
+      category.href = './' + post.categoryPath;
+      const back = document.querySelector('.header-plan-link');
+      if (back) { back.href = category.href; back.firstChild.textContent = 'К темам '; }
+      document.getElementById('post-body').textContent = post.body || '';
+      empty.hidden = Boolean(post.body);
+    })();
+  </script>
+</body>
+</html>
