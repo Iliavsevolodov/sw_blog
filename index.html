@@ -108,7 +108,7 @@
     :root {
       --motion-ease: cubic-bezier(.22, 1, .36, 1);
       --motion-fast: 280ms;
-      --motion-reveal: 820ms;
+      --motion-reveal: 760ms;
     }
     .motion-word { display: inline-block; vertical-align: baseline; }
     .social-card { --rx: 0deg; --ry: 0deg; --lift: 0px; --scale: 1; position: relative; }
@@ -154,7 +154,7 @@
       }
       .social-card:active { --lift: 0px; --scale: .975; transition-duration: 140ms; }
       @keyframes editorial-enter {
-        from { opacity: 0; transform: translate3d(0,20px,0); filter: blur(7px); }
+        from { opacity: 0; transform: translate3d(0,26px,0); filter: blur(5px); }
         to { opacity: 1; transform: none; filter: none; }
       }
       @keyframes word-rise {
@@ -400,20 +400,41 @@
         heroIntro.style.setProperty('--delay', '390ms');
         heroIntro.classList.add('motion-enter');
       }
-      const selectors = '.lesson__heading, .social-card, [data-motion]';
-      const elements = [...document.querySelectorAll(selectors)];
+      // Reveal each content block as it enters the viewport.
+      // New lesson sections inherit the same scroll motion automatically.
+      const selectors = '.lesson > :not(.social-grid):not(script):not(style), .social-card, [data-motion]';
+      const candidates = [...document.querySelectorAll(selectors)];
+      const elements = candidates.filter(el => !candidates.some(parent => parent !== el && parent.contains(el)));
+      const reveal = (el, delay = 0) => {
+        el.style.setProperty('--delay', delay + 'ms');
+        el.classList.remove('motion-pending');
+        el.classList.add('motion-enter');
+        observer.unobserve(el);
+      };
       const observer = new IntersectionObserver(entries => {
         const visible = entries.filter(entry => entry.isIntersecting);
         visible.sort((a,b) => a.boundingClientRect.top - b.boundingClientRect.top ||
           a.boundingClientRect.left - b.boundingClientRect.left);
         visible.forEach((entry, index) => {
           const el = entry.target;
-          el.style.setProperty('--delay', Math.min(index * 85, 340) + 'ms');
-          el.classList.remove('motion-pending');
-          el.classList.add('motion-enter');
-          observer.unobserve(el);
+          const baseDelay = 140;
+          const stagger = Math.min(index * 95, 380);
+          reveal(el, baseDelay + stagger);
         });
-      }, { threshold: 0.12 });
+      }, { threshold: 0.06, rootMargin: '0px 0px -5% 0px' });
+      document.addEventListener('focusin', event => {
+        const pending = event.target.closest('.motion-pending');
+        if (pending) reveal(pending);
+      });
+      // Keep anchors and content visible when the browser restores a page.
+      window.addEventListener('pageshow', event => {
+        if (event.persisted) {
+          elements.forEach(el => {
+            const rect = el.getBoundingClientRect();
+            if (el.classList.contains('motion-pending') && rect.bottom > 0 && rect.top < window.innerHeight) reveal(el);
+          });
+        }
+      });
       elements.forEach(el => {
         if (el.matches('.lesson__heading')) {
           const heading = el.querySelector('.lesson__title');
