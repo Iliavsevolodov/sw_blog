@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
   <style>
     :root {
       color-scheme: light;
@@ -123,6 +124,20 @@
       .motion-pending, .motion-enter { opacity: 1 !important; }
       .motion-word, .social-card, .social-card__icon { animation: none !important; transition: none !important; transform: none !important; }
     }
+
+    /* Shared icon library: Font Awesome Free 6.7.2.
+       Inline SVG fallbacks keep social icons visible if the CDN is unavailable. */
+    .social-card__icon { font-size: 29px; line-height: 1; }
+    .social-card__icon > i { display: none; }
+    .brand-icons-ready .social-card__icon > i { display: inline-block; }
+    .brand-icons-ready .social-card__icon > svg { display: none; }
+    .ui-icon { display: inline-grid; place-items: center; flex-shrink: 0; color: var(--accent); font-size: 1.25em; line-height: 1; }
+    @media (prefers-reduced-motion: no-preference) {
+      .social-card__icon > i { transition: transform 500ms var(--motion-ease); }
+      @media (hover: hover) and (pointer: fine) {
+        .social-card:hover .social-card__icon > i { transform: rotate(-6deg); }
+      }
+    }
   </style>
 </head>
 <body>
@@ -138,11 +153,11 @@
         <h2 class="lesson__title" id="social-title">Выбираем социальные площадки</h2>
       </div>
       <ul class="social-grid">
-        <li class="social-card"><span class="social-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m22 3-7 18-4-8-8-4 19-6Z"/><path d="m22 3-11 10"/></svg></span><span>Telegram-канал</span></li>
-        <li class="social-card"><span class="social-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></span><span>Instagram</span></li>
-        <li class="social-card"><span class="social-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7c.5 7 4 11 9 11h1v-5c2 .2 3.8 2 5 5h4c-1.2-3-3.1-5.3-5-6 2-1.3 3.5-3.2 4-5h-3c-.8 2.5-2.7 4.5-5 5V7h-3v7C7 13 6 10 6 7Z"/></svg></span><span>ВКонтакте</span></li>
-        <li class="social-card"><span class="social-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="m10 9 5 3-5 3Z"/></svg></span><span>YouTube</span></li>
-        <li class="social-card"><span class="social-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18.5 8C17.8 4.6 15.6 3 12 3 7 3 4 6.2 4 12s3 9 8 9c4.3 0 7.5-2.2 7.5-5.8 0-3.1-2.7-5-6.1-5-3 0-5.2 1.2-5.2 3.5 0 2 1.5 3 3.5 3 3 0 4.3-2.6 4.3-5.8C16 7.6 14.5 6.5 12 6.5c-1.5 0-2.7.7-3.4 1.7"/></svg></span><span>Threads</span></li>
+        <li class="social-card"><span class="social-card__icon" aria-hidden="true"><i class="fa-brands fa-telegram" aria-hidden="true"></i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m22 3-7 18-4-8-8-4 19-6Z"/><path d="m22 3-11 10"/></svg></span><span>Telegram-канал</span></li>
+        <li class="social-card"><span class="social-card__icon" aria-hidden="true"><i class="fa-brands fa-instagram" aria-hidden="true"></i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></span><span>Instagram</span></li>
+        <li class="social-card"><span class="social-card__icon" aria-hidden="true"><i class="fa-brands fa-vk" aria-hidden="true"></i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7c.5 7 4 11 9 11h1v-5c2 .2 3.8 2 5 5h4c-1.2-3-3.1-5.3-5-6 2-1.3 3.5-3.2 4-5h-3c-.8 2.5-2.7 4.5-5 5V7h-3v7C7 13 6 10 6 7Z"/></svg></span><span>ВКонтакте</span></li>
+        <li class="social-card"><span class="social-card__icon" aria-hidden="true"><i class="fa-brands fa-youtube" aria-hidden="true"></i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="m10 9 5 3-5 3Z"/></svg></span><span>YouTube</span></li>
+        <li class="social-card"><span class="social-card__icon" aria-hidden="true"><i class="fa-brands fa-threads" aria-hidden="true"></i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18.5 8C17.8 4.6 15.6 3 12 3 7 3 4 6.2 4 12s3 9 8 9c4.3 0 7.5-2.2 7.5-5.8 0-3.1-2.7-5-6.1-5-3 0-5.2 1.2-5.2 3.5 0 2 1.5 3 3.5 3 3 0 4.3-2.6 4.3-5.8C16 7.6 14.5 6.5 12 6.5c-1.5 0-2.7.7-3.4 1.7"/></svg></span><span>Threads</span></li>
       </ul>
     </section>
   </main>
@@ -159,8 +174,8 @@
         nodes.forEach(node => {
           if (!node.textContent.trim()) return;
           const fragment = document.createDocumentFragment();
-          node.textContent.split(/(\\s+)/).forEach(part => {
-            if (!part || /^\\s+$/.test(part)) {
+          node.textContent.split(/(\s+)/).forEach(part => {
+            if (!part || /^\s+$/.test(part)) {
               fragment.append(document.createTextNode(part));
             } else {
               const word = document.createElement('span');
@@ -235,6 +250,17 @@
         });
       }
     })();
+  </script>
+
+  <script>
+    // Enable brand glyphs only after the external font has actually loaded.
+    if (document.fonts && document.fonts.load) {
+      document.fonts.load('400 29px "Font Awesome 6 Brands"').then(fonts => {
+        if (fonts.length && fonts.every(font => font.status === 'loaded')) {
+          document.documentElement.classList.add('brand-icons-ready');
+        }
+      }).catch(() => {});
+    }
   </script>
 </body>
 </html>
