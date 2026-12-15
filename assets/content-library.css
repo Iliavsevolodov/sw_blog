@@ -693,3 +693,17 @@
 /* Editorial numbering for publication topics */
 .library-topic__bullet { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 32px; width: 32px; font-family: var(--serif); font-size: 27px; font-style: italic; font-weight: 600; font-variant-numeric: lining-nums tabular-nums; line-height: 1; letter-spacing: -.035em; color: var(--accent); }
 @media (max-width: 600px) { .library-topic__bullet { flex-basis: 27px; width: 27px; font-size: 24px; } }
+
+/* Consistent breadcrumb navigation */
+a.page-breadcrumb, a.page-breadcrumb:visited {
+  display: inline-flex; align-items: center; gap: 8px; max-width: 100%;
+  min-height: 34px; margin: 0 0 20px; padding: 6px 0;
+  font-family: var(--sans, Manrope, sans-serif); font-size: 12px; font-weight: 500;
+  line-height: 1.5; color: var(--body-text); text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.page-breadcrumb svg { width: 15px; height: 15px; flex-shrink: 0; color: var(--accent); }
+.page-breadcrumb span { min-width: 0; overflow-wrap: anywhere; }
+a.page-breadcrumb:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+@media (hover: hover) { a.page-breadcrumb:hover { color: var(--accent); text-decoration: none; } }
+@media (prefers-reduced-motion: no-preference) { .page-breadcrumb svg { transition: transform 250ms ease; } .page-breadcrumb:hover svg { transform: translateX(-3px); } }

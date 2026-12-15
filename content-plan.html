@@ -736,6 +736,20 @@
       .library-category-link:active { transform: scale(.99); }
     }
     @media (hover: hover) { .library-category-link:hover { background: var(--surface-hover); } .library-category-link:hover .library-category-link__arrow { transform: translateX(4px); } }
+
+/* Consistent breadcrumb navigation */
+a.page-breadcrumb, a.page-breadcrumb:visited {
+  display: inline-flex; align-items: center; gap: 8px; max-width: 100%;
+  min-height: 34px; margin: 0 0 20px; padding: 6px 0;
+  font-family: var(--sans, Manrope, sans-serif); font-size: 12px; font-weight: 500;
+  line-height: 1.5; color: var(--body-text); text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.page-breadcrumb svg { width: 15px; height: 15px; flex-shrink: 0; color: var(--accent); }
+.page-breadcrumb span { min-width: 0; overflow-wrap: anywhere; }
+a.page-breadcrumb:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+@media (hover: hover) { a.page-breadcrumb:hover { color: var(--accent); text-decoration: none; } }
+@media (prefers-reduced-motion: no-preference) { .page-breadcrumb svg { transition: transform 250ms ease; } .page-breadcrumb:hover svg { transform: translateX(-3px); } }
   </style>
 </head>
 <body>
@@ -746,7 +760,7 @@
       <span class="guide-credit__handle">@ilya_vsevolodov</span>
     </div>
     <div class="header-actions">
-      <a class="header-plan-link" href="./index.html#content-plan">К гайду <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m7 7-7-7 7-7"/></svg></a>
+      <a class="header-plan-link" href="./index.html">Упаковка</a>
     <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Включить тёмную тему" aria-pressed="false" hidden>
       <svg class="theme-toggle__moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 13.35A9 9 0 0 1 10.65 3.1a9 9 0 1 0 10.25 10.25Z"/></svg>
       <svg class="theme-toggle__sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
@@ -755,6 +769,7 @@
   </div>
   </header>
   <main class="platform library">
+    <a class="page-breadcrumb" href="./index.html"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m7 7-7-7 7-7"/></svg><span>Упаковка</span></a>
     <h1 class="library__title">Контент-план наставника</h1>
     <p class="lesson__intro library__intro">Готовые темы для постов, видео, сторис и прямых эфиров.</p>
     <div id="content-library">
