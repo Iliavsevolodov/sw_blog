@@ -773,6 +773,12 @@ a.page-breadcrumb:focus-visible { outline: 2px solid var(--accent); outline-offs
     .library-section-heading__count { flex-shrink:0; color:var(--body-text); font-size:12px; font-weight:500; }
     .library-section-heading + #content-library { margin-top:clamp(18px,3vw,28px); }
     @media (hover:hover) { .ai-guide-card:hover { background:var(--accent); opacity:.92; } }
+    .positioning-entry,.positioning-entry:visited{background:var(--surface);color:var(--ink);border:1px solid var(--divider);margin-top:14px}
+    .positioning-entry .ai-guide-card__icon{background:var(--accent);color:var(--paper)}
+    .positioning-entry .ai-guide-card__eyebrow{color:var(--body-text);opacity:1}
+    .positioning-entry .ai-guide-card__title,.positioning-entry .position-arrow{color:var(--ink)}
+    .positioning-entry .position-arrow{width:20px;height:20px;flex:0 0 20px}
+    @media(hover:hover){.positioning-entry:hover{background:var(--surface-hover);opacity:1}}
   </style>
 </head>
 <body>
@@ -802,6 +808,11 @@ a.page-breadcrumb:focus-visible { outline: 2px solid var(--accent); outline-offs
         <span class="ai-guide-card__title">Познакомьте ChatGPT со своей историей</span>
       </span>
       <svg class="ai-guide-card__arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+    </a>
+    <a class="ai-guide-card positioning-entry" href="./positioning.html">
+      <span class="ai-guide-card__icon" aria-hidden="true"><i class="fa-solid fa-compass"></i></span>
+      <span class="ai-guide-card__text"><span class="ai-guide-card__eyebrow">14 персональных направлений</span><span class="ai-guide-card__title">Гайды по позиционированию</span></span>
+      <svg class="position-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
     </a>
     <div class="library-section-heading">
       <h2 id="library-topics-title">Темы для публикаций</h2>
