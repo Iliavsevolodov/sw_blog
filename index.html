@@ -38,6 +38,19 @@
       .hero__intro { animation-delay: .14s; }
       @keyframes reveal { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
     }
+
+    .lesson { padding-block: clamp(40px, 7vw, 88px); }
+    .lesson__heading { display: flex; align-items: flex-start; gap: clamp(14px, 2.5vw, 28px); margin-bottom: clamp(24px, 4vw, 44px); }
+    .lesson__number { color: var(--accent); font-family: var(--serif); font-size: clamp(34px, 5vw, 58px); font-weight: 500; font-style: italic; line-height: 1; }
+    .lesson__title { margin: 0; font-size: clamp(25px, 3.8vw, 46px); font-weight: 800; line-height: 1.17; letter-spacing: -.05em; }
+    .social-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr)); gap: 12px; }
+    .social-card { min-height: 100px; display: flex; align-items: center; gap: 17px; padding: 22px; background: #FAFAF8; border-radius: 22px; font-size: clamp(15px, 1.6vw, 19px); font-weight: 700; letter-spacing: -.025em; }
+    .social-card__icon { display: grid; place-items: center; width: 44px; height: 44px; flex: 0 0 44px; color: var(--accent); }
+    .social-card__icon svg { width: 28px; height: 28px; }
+    @media (max-width: 600px) {
+      .social-grid { grid-template-columns: 1fr; gap: 9px; }
+      .social-card { min-height: 76px; padding: 16px 19px; border-radius: 18px; }
+    }
   </style>
 </head>
 <body>
@@ -45,6 +58,20 @@
     <section class="hero" aria-labelledby="hero-title">
       <h1 class="hero__title" id="hero-title">Упаковка себя как наставника <span class="hero__accent">в Siberian Wellness</span></h1>
       <p class="hero__intro"><strong>Твои социальные сети — это твоя визитная карточка.</strong> Человек, попадая на твою страницу, должен понимать, кто ты, чем занимаешься, какие возможности предлагаешь и почему стоит развиваться именно с тобой.</p>
+    </section>
+
+    <section class="lesson" id="social-platforms" aria-labelledby="social-title">
+      <div class="lesson__heading">
+        <span class="lesson__number" aria-hidden="true">01</span>
+        <h2 class="lesson__title" id="social-title">Выбираем социальные площадки</h2>
+      </div>
+      <ul class="social-grid">
+        <li class="social-card"><span class="social-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m22 3-7 18-4-8-8-4 19-6Z"/><path d="m22 3-11 10"/></svg></span><span>Telegram-канал</span></li>
+        <li class="social-card"><span class="social-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></span><span>Instagram</span></li>
+        <li class="social-card"><span class="social-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7c.5 7 4 11 9 11h1v-5c2 .2 3.8 2 5 5h4c-1.2-3-3.1-5.3-5-6 2-1.3 3.5-3.2 4-5h-3c-.8 2.5-2.7 4.5-5 5V7h-3v7C7 13 6 10 6 7Z"/></svg></span><span>ВКонтакте</span></li>
+        <li class="social-card"><span class="social-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="m10 9 5 3-5 3Z"/></svg></span><span>YouTube</span></li>
+        <li class="social-card"><span class="social-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18.5 8C17.8 4.6 15.6 3 12 3 7 3 4 6.2 4 12s3 9 8 9c4.3 0 7.5-2.2 7.5-5.8 0-3.1-2.7-5-6.1-5-3 0-5.2 1.2-5.2 3.5 0 2 1.5 3 3.5 3 3 0 4.3-2.6 4.3-5.8C16 7.6 14.5 6.5 12 6.5c-1.5 0-2.7.7-3.4 1.7"/></svg></span><span>Threads</span></li>
+      </ul>
     </section>
   </main>
 </body>
