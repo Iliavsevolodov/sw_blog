@@ -94,7 +94,7 @@
       font-variant-numeric: lining-nums tabular-nums;
       padding-right: .07em;
     }
-    .lesson__title { margin: 0; font-size: clamp(25px, 3.8vw, 46px); font-weight: 800; line-height: 1.17; letter-spacing: -.05em; }
+    .lesson__title { margin: 0; font-family: var(--serif); font-size: clamp(30px, 4.4vw, 54px); font-weight: 600; font-style: italic; line-height: 1.12; letter-spacing: -.035em; }
     .social-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr)); gap: 12px; }
     .social-card { min-height: 100px; display: flex; align-items: center; gap: 17px; padding: 22px; background: var(--surface); border-radius: 22px; font-size: clamp(15px, 1.6vw, 19px); font-weight: 700; letter-spacing: -.025em; }
     .social-card__icon { display: grid; place-items: center; width: 44px; height: 44px; flex: 0 0 44px; color: var(--accent); }
@@ -630,15 +630,7 @@
     .format-card { display: flex; align-items: flex-start; gap: clamp(12px, 2.2vw, 22px); min-width: 0; padding: clamp(16px, 2.8vw, 26px); background: var(--surface); border-radius: 20px; }
     .format-card__icon { display: grid; place-items: center; flex: 0 0 40px; width: 40px; height: 40px; color: var(--accent); font-size: 23px; }
     .format-card__text { margin: 0; color: var(--body-text); font-size: clamp(15px, 1.65vw, 18px); font-weight: 500; line-height: 1.7; letter-spacing: -.025em; }
-    .format-card__text strong {
-      font-family: var(--serif);
-      font-size: 1.45em;
-      font-style: italic;
-      font-weight: 600;
-      line-height: 1.15;
-      letter-spacing: -.035em;
-      color: var(--accent);
-    }
+    .format-card__text strong { color: var(--ink); font-weight: 700; }
     .format-conclusion strong { color: var(--ink); font-weight: 700; }
     .format-conclusion { margin-top: clamp(22px, 4vw, 40px); margin-bottom: 0; }
     @media (max-width: 600px) {
