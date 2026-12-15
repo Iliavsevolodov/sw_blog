@@ -482,6 +482,28 @@
     @media (prefers-reduced-motion: no-preference) {
       .theme-ready .hero__underlined { transition: border-color 350ms ease; }
     }
+
+    /* Typewriter headline without layout shifts or changed typography. */
+    .typewriter-word { display: inline-block; }
+    .typewriter-char { position: relative; }
+    .typewriter-active .typewriter-char:not(.is-typed) { visibility: hidden; }
+    .typewriter-active .hero__underlined:not(.underline-ready) { border-bottom-color: transparent; }
+    .typewriter-active .typing-caret::after {
+      content: "";
+      position: absolute;
+      left: calc(100% + .025em);
+      top: .12em;
+      height: .85em;
+      width: max(1px, .035em);
+      background: currentColor;
+      border-radius: 1px;
+      pointer-events: none;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .typewriter-active .typewriter-char { visibility: visible; }
+      .typewriter-active .typing-caret::after { display: none; }
+      .typewriter-active .hero__underlined { border-bottom-color: var(--accent); }
+    }
   </style>
 </head>
 <body>
@@ -564,12 +586,67 @@
       const heroTitle = document.querySelector('.hero__title');
       const heroIntro = document.querySelector('.hero__intro');
       if (heroTitle) {
-        splitWords(heroTitle);
-        heroTitle.style.setProperty('--delay', '50ms');
-        heroTitle.classList.add('motion-enter');
+        // Reserve the complete headline's layout while typing each character.
+        const walker = document.createTreeWalker(heroTitle, NodeFilter.SHOW_TEXT);
+        const nodes = [];
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        const characters = [];
+        heroTitle.setAttribute('aria-label', heroTitle.textContent.trim().replace(/\s+/g, ' '));
+        nodes.forEach(node => {
+          const fragment = document.createDocumentFragment();
+          node.textContent.split(/(\s+)/).forEach(part => {
+            if (!part || /^\s+$/.test(part)) {
+              fragment.append(document.createTextNode(part));
+              return;
+            }
+            const word = document.createElement('span');
+            word.className = 'typewriter-word';
+            word.setAttribute('aria-hidden', 'true');
+            Array.from(part).forEach(letter => {
+              const char = document.createElement('span');
+              char.className = 'typewriter-char';
+              char.textContent = letter;
+              word.append(char);
+              characters.push(char);
+            });
+            fragment.append(word);
+          });
+          node.replaceWith(fragment);
+        });
+        const underline = heroTitle.querySelector('.hero__underlined');
+        heroTitle.classList.add('typewriter-active');
+        let index = 0;
+        let timer;
+        const finishTyping = () => {
+          clearTimeout(timer);
+          heroTitle.classList.remove('typewriter-active');
+          characters.forEach(char => {
+            char.classList.add('is-typed');
+            char.classList.remove('typing-caret');
+          });
+          if (underline) underline.classList.add('underline-ready');
+        };
+        const typeNext = () => {
+          if (preference.matches || index >= characters.length) {
+            finishTyping();
+            return;
+          }
+          if (index > 0) characters[index - 1].classList.remove('typing-caret');
+          const char = characters[index++];
+          char.classList.add('is-typed', 'typing-caret');
+          if (underline && underline.contains(char) &&
+              (index === characters.length || !underline.contains(characters[index]))) {
+            underline.classList.add('underline-ready');
+          }
+          timer = setTimeout(typeNext, index === characters.length ? 360 : 42);
+        };
+        timer = setTimeout(typeNext, 180);
+        if (preference.addEventListener) preference.addEventListener('change', event => {
+          if (event.matches) finishTyping();
+        });
       }
       if (heroIntro) {
-        heroIntro.style.setProperty('--delay', '390ms');
+        heroIntro.style.setProperty('--delay', '1100ms');
         heroIntro.classList.add('motion-enter');
       }
       // Reveal each content block as it enters the viewport.
