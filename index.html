@@ -251,6 +251,21 @@
       .theme-toggle svg { transition: opacity 240ms ease, transform 380ms var(--motion-ease); }
       .theme-toggle:active { transform: scale(.91); }
     }
+
+    .lesson__intro {
+      margin: 0 0 clamp(24px, 4vw, 40px);
+      max-width: 720px;
+      color: var(--body-text);
+      font-size: clamp(16px, 1.65vw, 20px);
+      font-weight: 500;
+      line-height: 1.7;
+      letter-spacing: -.025em;
+      text-wrap: pretty;
+    }
+    #social-platforms .lesson__heading { margin-bottom: clamp(14px, 2vw, 22px); }
+    @media (prefers-reduced-motion: no-preference) {
+      .theme-ready .lesson__intro { transition: color 350ms ease; }
+    }
   </style>
 </head>
 <body>
@@ -271,6 +286,7 @@
         <span class="lesson__number" aria-hidden="true">01</span>
         <h2 class="lesson__title" id="social-title">Выбираем социальные площадки</h2>
       </div>
+      <p class="lesson__intro" data-motion="reveal">Начни с площадок, на которых тебе комфортнее всего проявляться. Постепенно расширяй своё присутствие в социальных сетях.</p>
       <ul class="social-grid">
         <li class="social-card"><span class="social-card__icon" aria-hidden="true"><i class="fa-brands fa-telegram" aria-hidden="true"></i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m22 3-7 18-4-8-8-4 19-6Z"/><path d="m22 3-11 10"/></svg></span><span>Telegram-канал</span></li>
         <li class="social-card"><span class="social-card__icon" aria-hidden="true"><i class="fa-brands fa-instagram" aria-hidden="true"></i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></span><span>Instagram</span></li>
