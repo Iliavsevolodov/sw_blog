@@ -575,7 +575,7 @@
     .bio-carousel-arrow:focus-visible, .bio-examples:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
     .bio-examples {
       display: flex;
-      align-items: flex-start;
+      align-items: stretch;
       gap: 12px;
       width: 100%;
       max-width: 100%;
@@ -601,6 +601,28 @@
       .bio-carousel-arrow { transition: transform 280ms var(--motion-ease), opacity 280ms ease, background-color 350ms ease, color 350ms ease; }
       .bio-carousel-arrow:not(:disabled):active { transform: scale(.9); }
     }
+
+    /* Equal-height carousel cards, sized by the longest description. */
+    .bio-examples .bio-card {
+      display: flex;
+      flex-direction: column;
+      align-self: stretch;
+      height: auto;
+    }
+    .bio-card__summary { flex-shrink: 0; }
+    .bio-card__body {
+      display: flex;
+      flex-direction: column;
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+    .bio-card__text { flex: 1 1 auto; }
+    .bio-copy { align-self: flex-start; flex-shrink: 0; }
+    .bio-copy__status {
+      min-height: 2.8em;
+      line-height: 1.4;
+    }
+    .bio-copy__status:empty { display: block; }
   </style>
 </head>
 <body>
