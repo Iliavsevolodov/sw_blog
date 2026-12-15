@@ -762,6 +762,17 @@ a.page-breadcrumb:focus-visible { outline: 2px solid var(--accent); outline-offs
     @media (hover:hover) { .ai-guide-card:hover { background:var(--surface-hover); } .ai-guide-card:hover .ai-guide-card__arrow { transform:translateX(3px); } }
     @media (prefers-reduced-motion:no-preference) { .ai-guide-card,.ai-guide-card__arrow { transition:background-color 250ms ease, transform 250ms ease; } }
     @media(max-width:600px) { .ai-guide-card { padding:14px; gap:11px; border-radius:18px; } .ai-guide-card__icon { flex-basis:40px; height:40px; } }
+
+    /* Keep AI preparation visually distinct from the topic library. */
+    .ai-guide-card,.ai-guide-card:visited { background:var(--accent); color:var(--paper); }
+    .ai-guide-card__icon { background:var(--paper); color:var(--accent); }
+    .ai-guide-card__eyebrow { color:var(--paper); opacity:.8; }
+    .ai-guide-card__title,.ai-guide-card__arrow { color:var(--paper); }
+    .library-section-heading { display:flex; align-items:baseline; justify-content:space-between; gap:12px; border-top:1px solid var(--divider); margin-top:clamp(28px,5vw,48px); padding-top:clamp(24px,4vw,36px); }
+    .library-section-heading h2 { margin:0; color:var(--ink); font-size:clamp(22px,3.8vw,32px); line-height:1.25; letter-spacing:-.04em; font-weight:800; }
+    .library-section-heading__count { flex-shrink:0; color:var(--body-text); font-size:12px; font-weight:500; }
+    .library-section-heading + #content-library { margin-top:clamp(18px,3vw,28px); }
+    @media (hover:hover) { .ai-guide-card:hover { background:var(--accent); opacity:.92; } }
   </style>
 </head>
 <body>
@@ -792,7 +803,11 @@ a.page-breadcrumb:focus-visible { outline: 2px solid var(--accent); outline-offs
       </span>
       <svg class="ai-guide-card__arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
     </a>
-    <div id="content-library">
+    <div class="library-section-heading">
+      <h2 id="library-topics-title">Темы для публикаций</h2>
+      <span class="library-section-heading__count">109 тем</span>
+    </div>
+    <div id="content-library" aria-labelledby="library-topics-title">
       <a class="library-category library-category-link" id="personal-brand" href="./personal-brand.html">
         <span class="library-category__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 21v-2a7.5 7.5 0 0 1 15 0v2"/></svg></span>
         <div class="library-category__label">
