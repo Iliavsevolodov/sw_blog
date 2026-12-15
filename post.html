@@ -48,7 +48,7 @@
       else if (media.addListener) media.addListener(onSystemChange);
     })();
   </script>
-  <link rel="stylesheet" href="./assets/content-library.css?v=4">
+  <link rel="stylesheet" href="./assets/content-library.css?v=5">
   <style>
     a.post-page__category, a.post-page__category:visited {
       display: inline-flex; align-items: center; gap: 8px; max-width: 100%;
@@ -62,15 +62,15 @@
     a.post-page__category:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
     @media (hover: hover) { a.post-page__category:hover { color: var(--accent); text-decoration: none; } }
     @media (prefers-reduced-motion: no-preference) { .post-page__category svg { transition: transform 250ms ease; } .post-page__category:hover svg { transform: translateX(-3px); } }
-    .post-page__example-label { margin: clamp(24px, 4vw, 40px) 0 12px; color: var(--body-text); font-size: 11px; font-weight: 400; line-height: 1.5; letter-spacing: .015em; }
-    .post-page__example-label + .post-page__body { margin-top: 0; }
-    .post-page__body { white-space: normal; }
-    .post-page__body p { margin: 0 0 1em; white-space: pre-wrap; }
-    .post-page__body p:last-child { margin-bottom: 0; }
-    .post-page__body p:first-child { font-weight: 700; color: var(--ink); }
-    .post-page__actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; max-width: 780px; margin: clamp(24px, 4vw, 40px) 0 12px; }
-    .post-page__actions .post-page__example-label { margin: 0; }
-    .post-page__actions + .post-page__body { margin-top: 0; }
+
+
+
+
+
+
+
+
+
     .post-page__copy { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 6px 0 6px 8px; border: 0; background: transparent; color: var(--body-text); font: 500 12px var(--sans); cursor: pointer; -webkit-tap-highlight-color: transparent; }
     .post-page__copy[hidden] { display: none; }
     .post-page__copy svg { width: 15px; height: 15px; flex-shrink: 0; }
@@ -109,10 +109,10 @@
     .post-accordion[open] .post-accordion__arrow { transform: rotate(180deg); }
     .post-accordion__content { padding: 0 clamp(16px, 3vw, 24px) clamp(18px, 3vw, 26px); }
     .post-accordion__actions { display: flex; justify-content: flex-end; align-items: center; margin: -4px 0 8px; }
-    .post-accordion .post-page__body { margin-top: 0; }
+
     .post-accordion .post-page__empty { margin-top: 0; }
-    .post-accordion .post-page__body p { margin: 0 0 1em; }
-    .post-accordion .post-page__body p:last-child { margin-bottom: 0; }
+
+
     .post-accordion .post-guidance__prompt-text { background: var(--paper); padding: 16px; border-radius: 12px; }
     @media (prefers-reduced-motion: no-preference) {
       .post-accordion, .post-accordion__preview { transition: background-color 350ms ease, color 350ms ease; }
@@ -141,17 +141,6 @@
     <a class="post-page__category page-breadcrumb" id="post-category" href="./content-plan.html"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m7 7-7-7 7-7"/></svg><span id="post-category-label">Библиотека контента</span></a>
     <h1 class="library__title post-page__title" id="post-title">Публикация</h1>
     <div class="post-accordion-stack">
-      <details class="post-accordion" id="example-accordion">
-        <summary class="post-accordion__summary">
-          <span class="post-accordion__heading"><span class="post-accordion__title">Пример поста</span><svg class="post-accordion__arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
-          <span class="post-accordion__preview" id="post-preview"></span>
-        </summary>
-        <div class="post-accordion__content">
-          <div class="post-accordion__actions"><button type="button" class="post-page__copy" id="post-copy" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span id="post-copy-label" aria-live="polite">Копировать</span></button></div>
-          <article class="post-page__body" id="post-body"></article>
-          <p class="post-page__empty" id="post-empty" hidden>Пример публикации пока не добавлен.</p>
-        </div>
-      </details>
       <section class="post-guidance" id="post-guidance" aria-label="Инструкция по созданию поста" hidden>
       <details class="post-accordion" id="purpose-accordion">
         <summary class="post-accordion__summary">
@@ -183,33 +172,24 @@
         </div>
       </details>
       </section>
+      <p class="post-page__empty" id="guidance-empty" hidden>Инструкция и промпт для этой темы пока не добавлены.</p>
     </div>
   </main>
-  <script src="./assets/posts.js?v=3"></script>
+  <script src="./assets/posts.js?v=4"></script>
   <script>
     (() => {
       const id = new URLSearchParams(location.search).get('topic');
       const posts = window.SW_POSTS || {};
       const post = Object.prototype.hasOwnProperty.call(posts, id) ? posts[id] : null;
       const title = document.getElementById('post-title');
-      const empty = document.getElementById('post-empty');
       if (!post) { title.textContent = 'Тема не найдена'; return; }
       document.title = post.title + ' — Контент-план наставника';
       title.textContent = post.title;
       const category = document.getElementById('post-category');
       document.getElementById('post-category-label').textContent = post.category;
       category.href = './' + post.categoryPath;
-      const body = document.getElementById('post-body');
-      if (post.body) {
-        post.body.split(/\n\s*\n/).forEach(paragraph => {
-          const element = document.createElement('p');
-          element.textContent = paragraph;
-          body.append(element);
-        });
-      }
-      empty.hidden = Boolean(post.body);
       const preview = (value) => String(value || '').replace(/\s+/g, ' ').trim();
-      document.getElementById('post-preview').textContent = preview(post.body) || 'Пример публикации пока не добавлен.';
+      document.getElementById('guidance-empty').hidden = Boolean(post.guidance);
 
       if (post.guidance) {
         const g = post.guidance;
@@ -248,29 +228,6 @@
         });
       }
 
-      const copy = document.getElementById('post-copy');
-      const copyLabel = document.getElementById('post-copy-label');
-      copy.hidden = !post.body;
-      let copyTimer;
-      copy.addEventListener('click', async () => {
-        clearTimeout(copyTimer);
-        try {
-          if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(post.body);
-          else {
-            const field = document.createElement('textarea');
-            field.value = post.body;
-            field.style.cssText = 'position:fixed;left:0;top:0;opacity:0;';
-            document.body.append(field);
-            field.select();
-            let ok;
-            try { ok = document.execCommand('copy'); }
-            finally { field.remove(); copy.focus({preventScroll:true}); }
-            if (!ok) throw Error('Copy unavailable');
-          }
-          copyLabel.textContent = 'Скопировано';
-        } catch (_) { copyLabel.textContent = 'Не удалось скопировать'; }
-        copyTimer = setTimeout(() => { copyLabel.textContent = 'Копировать'; }, 2200);
-      });
     })();
   </script>
 </body>

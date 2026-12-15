@@ -685,8 +685,8 @@
 @media (max-width: 600px) { .library-topic__link { gap: 9px; } .library-topic__arrow { width: 16px; height: 16px; } }
 .post-page__category { display: block; margin-bottom: 16px; color: var(--body-text); font-size: 13px; font-weight: 500; text-decoration: none; }
 .post-page__title { font-size: clamp(30px,5vw,58px); overflow-wrap: anywhere; }
-.post-page__body { margin-top: clamp(28px,5vw,52px); max-width: 780px; color: var(--body-text); font-size: clamp(16px,1.8vw,20px); line-height: 1.75; white-space: pre-wrap; overflow-wrap: anywhere; }
-.post-page__body:empty { display: none; }
+
+
 .post-page__empty { margin-top: 32px; color: var(--body-text); font-size: 14px; }
 .post-page__empty[hidden] { display: none; }
 
