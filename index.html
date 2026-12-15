@@ -313,6 +313,21 @@
       .guide-credit { animation: editorial-enter 700ms var(--motion-ease) backwards; }
       .theme-ready .guide-credit { transition: color 350ms ease; }
     }
+
+    /* Header divider aligned with the lesson dividers */
+    .theme-toolbar::after {
+      content: "";
+      position: absolute;
+      left: var(--gutter);
+      right: var(--gutter);
+      bottom: -16px;
+      height: 1px;
+      background: var(--divider);
+      pointer-events: none;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .theme-ready .theme-toolbar::after { transition: background-color 350ms ease; }
+    }
   </style>
 </head>
 <body>
