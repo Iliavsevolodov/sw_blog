@@ -540,6 +540,32 @@
       letter-spacing: -.035em;
       white-space: nowrap;
     }
+
+    /* Profile descriptions: responsive accordion cards */
+    .bio-examples { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 12px; }
+    .bio-card { min-width: 0; border-radius: 20px; background: var(--surface); color: var(--ink); }
+    .bio-card__summary { list-style: none; display: flex; align-items: center; gap: 13px; padding: 18px; min-height: 76px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .bio-card__summary::-webkit-details-marker { display: none; }
+    .bio-card__summary:focus-visible, .bio-copy:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; border-radius: 16px; }
+    .bio-card__icon { flex: 0 0 38px; width: 38px; height: 38px; display: grid; place-items: center; color: var(--accent); font-size: 19px; }
+    .bio-card__title { flex: 1; min-width: 0; font-size: clamp(14px, 1.65vw, 18px); font-weight: 700; line-height: 1.35; letter-spacing: -.025em; overflow-wrap: anywhere; }
+    .bio-card__chevron { width: 19px; height: 19px; flex-shrink: 0; color: var(--accent); }
+    .bio-card[open] .bio-card__chevron { transform: rotate(180deg); }
+    .bio-card__body { padding: 0 18px 18px; }
+    .bio-card__text { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--paper); color: var(--body-text); padding: 16px; border-radius: 13px; font-size: clamp(13px, 1.4vw, 16px); line-height: 1.65; user-select: text; }
+    .bio-copy { display: inline-flex; gap: 7px; align-items: center; justify-content: center; min-height: 44px; margin-top: 12px; padding: 10px 15px; border: 0; border-radius: 12px; background: var(--accent); color: var(--paper); cursor: pointer; font: 600 12px var(--sans); }
+    .bio-copy svg { width: 16px; height: 16px; }
+    .bio-copy__status { display: block; color: var(--body-text); font-size: 11px; }
+    .bio-copy__status:empty { display: none; }
+    @media (max-width: 720px) { .bio-examples { grid-template-columns: 1fr; gap: 10px; } }
+    @media (hover: hover) { .bio-card:hover { box-shadow: 0 8px 26px var(--card-shadow); } }
+    @media (prefers-reduced-motion: no-preference) {
+      .bio-card { transition: background-color 350ms ease, color 350ms ease, box-shadow 350ms ease; }
+      .bio-card__icon, .bio-card__chevron, .bio-copy { transition: transform 350ms var(--motion-ease); }
+      .bio-card[open] .bio-card__icon { transform: scale(1.09); }
+      .bio-card[open] .bio-card__body { animation: editorial-enter 420ms var(--motion-ease) backwards; }
+      .bio-copy:active { transform: scale(.96); }
+    }
   </style>
 </head>
 <body>
@@ -618,6 +644,245 @@
         <h2 class="lesson__title" id="description-title">Описание профиля</h2>
       </div>
       <p class="lesson__intro" data-motion="reveal">Человек должен сразу понимать, чем ты занимаешься и что он получит, присоединившись к тебе.</p>
+      <div class="bio-examples">
+        <details class="bio-card" data-motion="reveal">
+          <summary class="bio-card__summary">
+            <span class="bio-card__icon" aria-hidden="true"><i class="fa-solid fa-seedling"></i></span>
+            <span class="bio-card__title">Начинающий партнёр</span>
+            <svg class="bio-card__chevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <div class="bio-card__body">
+            <div class="bio-card__text" id="bio-example-1">🌿 Партнёр Siberian Wellness
+Начинаю свой путь в wellness-бизнесе
+Делюсь опытом, находками и возможностями
+Присоединяйся ко мне ↓</div>
+            <button type="button" class="bio-copy" aria-label="Скопировать описание: Начинающий партнёр">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Копировать</span>
+            </button>
+            <span class="bio-copy__status" role="status" aria-live="polite"></span>
+          </div>
+        </details>
+        <details class="bio-card" data-motion="reveal">
+          <summary class="bio-card__summary">
+            <span class="bio-card__icon" aria-hidden="true"><i class="fa-solid fa-heart"></i></span>
+            <span class="bio-card__title">Мама в декрете</span>
+            <svg class="bio-card__chevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <div class="bio-card__body">
+            <div class="bio-card__text" id="bio-example-2">Мама, женщина, предприниматель 🤍
+Развиваю бизнес, не отрываясь от семьи
+Показываю, как зарабатывать из дома
+Твой старт в Siberian Wellness ↓</div>
+            <button type="button" class="bio-copy" aria-label="Скопировать описание: Мама в декрете">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Копировать</span>
+            </button>
+            <span class="bio-copy__status" role="status" aria-live="polite"></span>
+          </div>
+        </details>
+        <details class="bio-card" data-motion="reveal">
+          <summary class="bio-card__summary">
+            <span class="bio-card__icon" aria-hidden="true"><i class="fa-solid fa-briefcase"></i></span>
+            <span class="bio-card__title">Наёмный сотрудник</span>
+            <svg class="bio-card__chevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <div class="bio-card__body">
+            <div class="bio-card__text" id="bio-example-3">От зарплаты к собственному делу 🚀
+Совмещаю работу и бизнес в SW
+Показываю возможности дополнительного дохода
+Начни вместе со мной ↓</div>
+            <button type="button" class="bio-copy" aria-label="Скопировать описание: Наёмный сотрудник">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Копировать</span>
+            </button>
+            <span class="bio-copy__status" role="status" aria-live="polite"></span>
+          </div>
+        </details>
+        <details class="bio-card" data-motion="reveal">
+          <summary class="bio-card__summary">
+            <span class="bio-card__icon" aria-hidden="true"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+            <span class="bio-card__title">Бьюти-мастер</span>
+            <svg class="bio-card__chevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <div class="bio-card__body">
+            <div class="bio-card__text" id="bio-example-4">Beauty-мастер | Wellness-предприниматель
+Монетизирую рекомендации
+Развиваю дополнительное направление бизнеса</div>
+            <button type="button" class="bio-copy" aria-label="Скопировать описание: Бьюти-мастер">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Копировать</span>
+            </button>
+            <span class="bio-copy__status" role="status" aria-live="polite"></span>
+          </div>
+        </details>
+        <details class="bio-card" data-motion="reveal">
+          <summary class="bio-card__summary">
+            <span class="bio-card__icon" aria-hidden="true"><i class="fa-solid fa-chart-line"></i></span>
+            <span class="bio-card__title">Традиционный предприниматель</span>
+            <svg class="bio-card__chevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <div class="bio-card__body">
+            <div class="bio-card__text" id="bio-example-5">Предприниматель | Siberian Wellness
+Развиваю бизнес без аренды и товарных запасов
+Масштабирую команду без географических границ
+О партнёрстве ↓</div>
+            <button type="button" class="bio-copy" aria-label="Скопировать описание: Традиционный предприниматель">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Копировать</span>
+            </button>
+            <span class="bio-copy__status" role="status" aria-live="polite"></span>
+          </div>
+        </details>
+        <details class="bio-card" data-motion="reveal">
+          <summary class="bio-card__summary">
+            <span class="bio-card__icon" aria-hidden="true"><i class="fa-solid fa-apple-whole"></i></span>
+            <span class="bio-card__title">Нутрициолог</span>
+            <svg class="bio-card__chevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <div class="bio-card__body">
+            <div class="bio-card__text" id="bio-example-6">Нутрициолог | Партнёр Siberian Wellness
+О питании, нутриентах и полезных привычках
+Осознанный подход к здоровью
+Консультации и сотрудничество ↓</div>
+            <button type="button" class="bio-copy" aria-label="Скопировать описание: Нутрициолог">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Копировать</span>
+            </button>
+            <span class="bio-copy__status" role="status" aria-live="polite"></span>
+          </div>
+        </details>
+        <details class="bio-card" data-motion="reveal">
+          <summary class="bio-card__summary">
+            <span class="bio-card__icon" aria-hidden="true"><i class="fa-solid fa-dumbbell"></i></span>
+            <span class="bio-card__title">Фитнес-тренер</span>
+            <svg class="bio-card__chevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <div class="bio-card__body">
+            <div class="bio-card__text" id="bio-example-7">Фитнес • Питание • Wellness
+Помогаю формировать здоровые привычки
+Спортивное питание Siberian Wellness
+Продукция и сотрудничество ↓</div>
+            <button type="button" class="bio-copy" aria-label="Скопировать описание: Фитнес-тренер">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Копировать</span>
+            </button>
+            <span class="bio-copy__status" role="status" aria-live="polite"></span>
+          </div>
+        </details>
+        <details class="bio-card" data-motion="reveal">
+          <summary class="bio-card__summary">
+            <span class="bio-card__icon" aria-hidden="true"><i class="fa-solid fa-camera"></i></span>
+            <span class="bio-card__title">Блогер</span>
+            <svg class="bio-card__chevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <div class="bio-card__body">
+            <div class="bio-card__text" id="bio-example-8">Lifestyle • Wellness • Бизнес
+Делюсь жизнью и полезными находками
+Монетизирую блог в партнёрстве с SW
+Мои рекомендации и возможности ↓</div>
+            <button type="button" class="bio-copy" aria-label="Скопировать описание: Блогер">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Копировать</span>
+            </button>
+            <span class="bio-copy__status" role="status" aria-live="polite"></span>
+          </div>
+        </details>
+        <details class="bio-card" data-motion="reveal">
+          <summary class="bio-card__summary">
+            <span class="bio-card__icon" aria-hidden="true"><i class="fa-solid fa-bag-shopping"></i></span>
+            <span class="bio-card__title">Партнёр с акцентом на продукцию</span>
+            <svg class="bio-card__chevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <div class="bio-card__body">
+            <div class="bio-card__text" id="bio-example-9">Твой проводник в мир Siberian Wellness 🌿
+Здоровье • Красота • Осознанный уход
+Помогаю выбирать продукты и покупать выгоднее
+Твой интернет-магазин ↓</div>
+            <button type="button" class="bio-copy" aria-label="Скопировать описание: Партнёр с акцентом на продукцию">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Копировать</span>
+            </button>
+            <span class="bio-copy__status" role="status" aria-live="polite"></span>
+          </div>
+        </details>
+        <details class="bio-card" data-motion="reveal">
+          <summary class="bio-card__summary">
+            <span class="bio-card__icon" aria-hidden="true"><i class="fa-solid fa-user-plus"></i></span>
+            <span class="bio-card__title">Партнёр с акцентом на рекрутинг</span>
+            <svg class="bio-card__chevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <div class="bio-card__body">
+            <div class="bio-card__text" id="bio-example-10">Помогаю начать собственное дело
+Первые клиенты, доход и карьерный рост
+Обучаю бизнесу в Siberian Wellness с нуля
+Присоединиться ко мне ↓</div>
+            <button type="button" class="bio-copy" aria-label="Скопировать описание: Партнёр с акцентом на рекрутинг">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Копировать</span>
+            </button>
+            <span class="bio-copy__status" role="status" aria-live="polite"></span>
+          </div>
+        </details>
+        <details class="bio-card" data-motion="reveal">
+          <summary class="bio-card__summary">
+            <span class="bio-card__icon" aria-hidden="true"><i class="fa-solid fa-wallet"></i></span>
+            <span class="bio-card__title">Партнёр с акцентом на финансовые возможности</span>
+            <svg class="bio-card__chevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <div class="bio-card__body">
+            <div class="bio-card__text" id="bio-example-11">Создаю свой велнес-капитал 💸
+Показываю экономику сетевого бизнеса
+Товарооборот • Доход • Масштабирование
+Возможности Siberian Wellness ↓</div>
+            <button type="button" class="bio-copy" aria-label="Скопировать описание: Партнёр с акцентом на финансовые возможности">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Копировать</span>
+            </button>
+            <span class="bio-copy__status" role="status" aria-live="polite"></span>
+          </div>
+        </details>
+        <details class="bio-card" data-motion="reveal">
+          <summary class="bio-card__summary">
+            <span class="bio-card__icon" aria-hidden="true"><i class="fa-solid fa-arrow-trend-up"></i></span>
+            <span class="bio-card__title">Партнёр с акцентом на личностный рост</span>
+            <svg class="bio-card__chevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <div class="bio-card__body">
+            <div class="bio-card__text" id="bio-example-12">Создаю жизнь, которую выбираю сама
+О мышлении, окружении и предпринимательстве
+Развиваюсь вместе с Siberian Wellness
+Расти вместе со мной ↓</div>
+            <button type="button" class="bio-copy" aria-label="Скопировать описание: Партнёр с акцентом на личностный рост">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Копировать</span>
+            </button>
+            <span class="bio-copy__status" role="status" aria-live="polite"></span>
+          </div>
+        </details>
+        <details class="bio-card" data-motion="reveal">
+          <summary class="bio-card__summary">
+            <span class="bio-card__icon" aria-hidden="true"><i class="fa-solid fa-globe"></i></span>
+            <span class="bio-card__title">Лидер международной команды</span>
+            <svg class="bio-card__chevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <div class="bio-card__body">
+            <div class="bio-card__text" id="bio-example-13">Международный wellness-предприниматель
+Развиваю команды и воспитываю лидеров
+Siberian Wellness | Бизнес без границ
+Стать моим партнёром ↓</div>
+            <button type="button" class="bio-copy" aria-label="Скопировать описание: Лидер международной команды">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Копировать</span>
+            </button>
+            <span class="bio-copy__status" role="status" aria-live="polite"></span>
+          </div>
+        </details>
+        <details class="bio-card" data-motion="reveal">
+          <summary class="bio-card__summary">
+            <span class="bio-card__icon" aria-hidden="true"><i class="fa-solid fa-gem"></i></span>
+            <span class="bio-card__title">Универсальное премиальное позиционирование</span>
+            <svg class="bio-card__chevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <div class="bio-card__body">
+            <div class="bio-card__text" id="bio-example-14">WELLNESS | BUSINESS | LIFESTYLE
+Предприниматель нового поколения
+Создаю бизнес в индустрии здоровья и красоты
+Siberian Wellness ↓</div>
+            <button type="button" class="bio-copy" aria-label="Скопировать описание: Универсальное премиальное позиционирование">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Копировать</span>
+            </button>
+            <span class="bio-copy__status" role="status" aria-live="polite"></span>
+          </div>
+        </details>
+      </div>
     </section>
   </main>
 
@@ -715,7 +980,7 @@
       }
       // Reveal each content block as it enters the viewport.
       // New lesson sections inherit the same scroll motion automatically.
-      const selectors = '.lesson > :not(.social-grid):not(script):not(style), .social-card, [data-motion]';
+      const selectors = '.lesson > :not(.social-grid):not(.bio-examples):not(script):not(style), .social-card, [data-motion]';
       const candidates = [...document.querySelectorAll(selectors)];
       const elements = candidates.filter(el => !candidates.some(parent => parent !== el && parent.contains(el)));
       const reveal = (el, delay = 0) => {
@@ -796,6 +1061,44 @@
         }
       }).catch(() => {});
     }
+  </script>
+
+  <script>
+    (() => {
+      document.querySelectorAll('.bio-copy').forEach(button => {
+        let timer;
+        button.addEventListener('click', async () => {
+          const card = button.closest('.bio-card');
+          const source = card.querySelector('.bio-card__text');
+          const status = card.querySelector('.bio-copy__status');
+          const label = button.querySelector('span');
+          const value = source.textContent.trim();
+          clearTimeout(timer);
+          try {
+            if (navigator.clipboard && window.isSecureContext) {
+              await navigator.clipboard.writeText(value);
+            } else {
+              const field = document.createElement('textarea');
+              field.value = value;
+              field.style.cssText = 'position:fixed;left:0;top:0;opacity:0;';
+              field.setAttribute('readonly', '');
+              document.body.append(field);
+              field.select();
+              let copied;
+              try { copied = document.execCommand('copy'); }
+              finally { field.remove(); button.focus({preventScroll:true}); }
+              if (!copied) throw new Error('Copy unavailable');
+            }
+            label.textContent = 'Скопировано';
+            status.textContent = 'Описание скопировано';
+          } catch (_) {
+            label.textContent = 'Копировать';
+            status.textContent = 'Не удалось скопировать. Выдели текст вручную.';
+          }
+          timer = setTimeout(() => { label.textContent = 'Копировать'; status.textContent = ''; }, 2500);
+        });
+      });
+    })();
   </script>
 </body>
 </html>
