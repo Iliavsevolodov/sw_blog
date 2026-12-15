@@ -695,6 +695,36 @@
       .site-header, .header-plan-link { transition: background-color 350ms ease, color 350ms ease; }
       .header-plan-link:active { transform: scale(.97); }
     }
+
+    #content-library { display: grid; gap: clamp(24px, 5vw, 56px); margin-top: clamp(32px, 6vw, 72px); }
+    .library-category { min-width: 0; background: var(--surface); padding: clamp(16px, 3.5vw, 34px); border-radius: 24px; scroll-margin-top: calc(var(--header-height) + 16px); }
+    .library-category__heading { display: flex; align-items: center; gap: clamp(12px, 2vw, 20px); margin-bottom: 16px; }
+    .library-category__icon { display: grid; place-items: center; flex: 0 0 46px; height: 46px; border-radius: 50%; background: var(--accent); color: var(--paper); }
+    .library-category__icon svg { width: 23px; height: 23px; }
+    .library-category__label { min-width: 0; }
+    .library-category__title { margin: 0; font-size: clamp(21px, 3vw, 34px); font-weight: 800; line-height: 1.2; letter-spacing: -.045em; }
+    .library-category__count { display: block; margin-top: 5px; font-size: 12px; color: var(--body-text); }
+    .library-topics { list-style: none; padding: 0; margin: 0; }
+    .library-topic { display: flex; align-items: center; gap: 12px; padding: 9px 0; min-height: 56px; }
+    .library-topic + .library-topic { border-top: 1px solid var(--divider); }
+    .library-topic__bullet { font-size: 15px; flex-shrink: 0; }
+    .library-topic__text { flex: 1; min-width: 0; color: var(--ink); font-size: clamp(14px,1.55vw,18px); font-weight: 500; line-height: 1.55; overflow-wrap: anywhere; }
+    .library-topic__copy { display: grid; place-items: center; flex: 0 0 44px; height: 44px; border: 0; padding: 0; background: transparent; color: var(--body-text); cursor: pointer; border-radius: 9px; }
+    .library-topic__copy svg { width: 17px; height: 17px; }
+    .library-topic__copy:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+    .library-topic__copy[data-copied="true"] { color: var(--accent); }
+    .library-category__status { margin: 0; font-size: 12px; color: var(--body-text); }
+    .library-category__status:empty { display: none; }
+    @media (max-width: 600px) {
+      .library-category { border-radius: 20px; }
+      .library-topic { gap: 9px; }
+      .library-topic__copy { flex-basis: 44px; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .library-category { animation: editorial-enter 760ms var(--motion-ease) 300ms backwards; transition: background-color 350ms ease; }
+      .library-topic__copy { transition: color 250ms ease, transform 250ms ease; }
+      .library-topic__copy:active { transform: scale(.9); }
+    }
   </style>
 </head>
 <body>
@@ -717,7 +747,119 @@
     <a class="library__back" href="./index.html#content-plan"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m7 7-7-7 7-7"/></svg> Назад к гайду</a>
     <h1 class="library__title">Контент-план наставника</h1>
     <p class="lesson__intro library__intro">Готовые темы для постов, видео, сторис и прямых эфиров.</p>
-    <div id="content-library"></div>
+    <div id="content-library">
+      <section class="library-category" id="personal-brand" aria-labelledby="personal-brand-title">
+        <div class="library-category__heading">
+          <span class="library-category__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 21v-2a7.5 7.5 0 0 1 15 0v2"/></svg></span>
+          <div class="library-category__label">
+            <h2 id="personal-brand-title" class="library-category__title">Личный бренд и твоя история</h2>
+            <span class="library-category__count">13 тем</span>
+          </div>
+        </div>
+        <ul class="library-topics">
+          <li class="library-topic">
+            <span class="library-topic__bullet" aria-hidden="true">📌</span>
+            <span class="library-topic__text">Кто я, откуда, чем занимаюсь.</span>
+            <button type="button" class="library-topic__copy" aria-label="Скопировать тему 1" title="Копировать"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button>
+          </li>
+          <li class="library-topic">
+            <span class="library-topic__bullet" aria-hidden="true">📌</span>
+            <span class="library-topic__text">Как я познакомился с сетевым бизнесом.</span>
+            <button type="button" class="library-topic__copy" aria-label="Скопировать тему 2" title="Копировать"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button>
+          </li>
+          <li class="library-topic">
+            <span class="library-topic__bullet" aria-hidden="true">📌</span>
+            <span class="library-topic__text">Какие сомнения у меня были перед стартом.</span>
+            <button type="button" class="library-topic__copy" aria-label="Скопировать тему 3" title="Копировать"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button>
+          </li>
+          <li class="library-topic">
+            <span class="library-topic__bullet" aria-hidden="true">📌</span>
+            <span class="library-topic__text">Почему я выбрал Siberian Wellness.</span>
+            <button type="button" class="library-topic__copy" aria-label="Скопировать тему 4" title="Копировать"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button>
+          </li>
+          <li class="library-topic">
+            <span class="library-topic__bullet" aria-hidden="true">📌</span>
+            <span class="library-topic__text">Что я увидел внутри сетевого бизнеса.</span>
+            <button type="button" class="library-topic__copy" aria-label="Скопировать тему 5" title="Копировать"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button>
+          </li>
+          <li class="library-topic">
+            <span class="library-topic__bullet" aria-hidden="true">📌</span>
+            <span class="library-topic__text">Мои первые результаты и достижения.</span>
+            <button type="button" class="library-topic__copy" aria-label="Скопировать тему 6" title="Копировать"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button>
+          </li>
+          <li class="library-topic">
+            <span class="library-topic__bullet" aria-hidden="true">📌</span>
+            <span class="library-topic__text">Моя миссия и мои ценности.</span>
+            <button type="button" class="library-topic__copy" aria-label="Скопировать тему 7" title="Копировать"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button>
+          </li>
+          <li class="library-topic">
+            <span class="library-topic__bullet" aria-hidden="true">📌</span>
+            <span class="library-topic__text">Мои цели и планы на 2027 год.</span>
+            <button type="button" class="library-topic__copy" aria-label="Скопировать тему 8" title="Копировать"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button>
+          </li>
+          <li class="library-topic">
+            <span class="library-topic__bullet" aria-hidden="true">📌</span>
+            <span class="library-topic__text">Как сетевой бизнес меняет моё мышление.</span>
+            <button type="button" class="library-topic__copy" aria-label="Скопировать тему 9" title="Копировать"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button>
+          </li>
+          <li class="library-topic">
+            <span class="library-topic__bullet" aria-hidden="true">📌</span>
+            <span class="library-topic__text">Один день из жизни wellness-предпринимателя.</span>
+            <button type="button" class="library-topic__copy" aria-label="Скопировать тему 10" title="Копировать"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button>
+          </li>
+          <li class="library-topic">
+            <span class="library-topic__bullet" aria-hidden="true">📌</span>
+            <span class="library-topic__text">Как прошла моя рабочая неделя.</span>
+            <button type="button" class="library-topic__copy" aria-label="Скопировать тему 11" title="Копировать"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button>
+          </li>
+          <li class="library-topic">
+            <span class="library-topic__bullet" aria-hidden="true">📌</span>
+            <span class="library-topic__text">Моя семья, увлечения и образ жизни.</span>
+            <button type="button" class="library-topic__copy" aria-label="Скопировать тему 12" title="Копировать"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button>
+          </li>
+          <li class="library-topic">
+            <span class="library-topic__bullet" aria-hidden="true">📌</span>
+            <span class="library-topic__text">Честный разговор о моём предпринимательском пути.</span>
+            <button type="button" class="library-topic__copy" aria-label="Скопировать тему 13" title="Копировать"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button>
+          </li>
+        </ul>
+        <p class="library-category__status" role="status" aria-live="polite"></p>
+      </section>
+    </div>
   </main>
+  <script>
+    (() => {
+      const library = document.getElementById('content-library');
+      if (!library) return;
+      const timers = new WeakMap();
+      library.addEventListener('click', async event => {
+        const button = event.target.closest('.library-topic__copy');
+        if (!button) return;
+        const text = button.closest('.library-topic').querySelector('.library-topic__text').textContent.trim();
+        const status = button.closest('.library-category').querySelector('.library-category__status');
+        const original = button.dataset.original || button.innerHTML;
+        button.dataset.original = original;
+        clearTimeout(timers.get(button));
+        try {
+          if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(text);
+          else {
+            const field = document.createElement('textarea');
+            field.value = text;
+            field.style.cssText = 'position:fixed;left:0;top:0;opacity:0;';
+            document.body.append(field);
+            field.select();
+            let ok;
+            try { ok = document.execCommand('copy'); }
+            finally { field.remove(); button.focus({preventScroll:true}); }
+            if (!ok) throw Error('Copy unavailable');
+          }
+          button.dataset.copied = 'true';
+          button.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>';
+          status.textContent = 'Тема скопирована';
+        } catch (_) { status.textContent = 'Не удалось скопировать. Выдели текст вручную.'; }
+        timers.set(button, setTimeout(() => { button.innerHTML = original; delete button.dataset.copied; status.textContent = ''; }, 2000));
+      });
+    })();
+  </script>
 </body>
 </html>
